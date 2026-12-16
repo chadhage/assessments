@@ -137,7 +137,7 @@ function start(){location.hash='';if(!st.introSeen)return intro();if(!ready())re
    el('button',{class:'link',type:'button',onclick:intro},'How it works'))]);}
 function intro(){location.hash='';
  const pts=[['\u23F1','About 45 minutes','Stop anytime. Progress saves in this browser.'],
-  ['\u2192','One question at a time','Skip or mark \u201CNot sure\u201D. Both are fine.'],
+  ['\u2192','One question at a time','Skip or mark \u201CNot sure\u201D. Both are fine. Open Sections in the top bar to go straight to a topic.'],
   ['\u21AA','Share as you go','Send updates whenever you like. Colleagues can add theirs.'],
   ['\u26A0','No secrets','Never enter passwords, keys or personal data.']];
  const ok=el('button',{class:'btn pri',type:'button',onclick:()=>{st.introSeen=true;save();ready()?start():details();}},'Got it');

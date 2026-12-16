@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A directory of technical assessments, checklists, and guided reviews.">
+    <title>Assessment library</title>
+    <script src="./assets/theme.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --cp-bg: #f7f4ef;
+        --cp-bg-elevated: #fcfbf8;
+        --cp-surface: #ffffff;
+        --cp-surface-soft: #f5f5f5;
+        --cp-border: #dedede;
+        --cp-border-strong: #919191;
+        --cp-text: #242424;
+        --cp-text-muted: #5c5c5c;
+        --cp-text-soft: #6f6f6f;
+        --cp-accent: #b11f4b;
+        --cp-accent-hover: #9a1a41;
+        --cp-accent-soft: rgba(177, 31, 75, 0.08);
+        --cp-accent-fg: #ffffff;
+        --cp-success: #16a34a;
+        --cp-danger: #dc2626;
+        --cp-warning: #f59e0b;
+        --cp-link: #0078d4;
+        --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+        --cp-overlay: rgba(255, 255, 255, 0.8);
+        --cp-panel: rgba(255, 255, 255, 0.86);
+        --cp-panel-strong: rgba(255, 255, 255, 0.96);
+        --cp-sheen: rgba(255, 255, 255, 0.55);
+        --cp-highlight: rgba(177, 31, 75, 0.12);
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --cp-bg: #3d3b3a;
+        --cp-bg-elevated: #343231;
+        --cp-surface: #292929;
+        --cp-surface-soft: #2e2e2e;
+        --cp-border: #474747;
+        --cp-border-strong: #5f5f5f;
+        --cp-text: #dedede;
+        --cp-text-muted: #919191;
+        --cp-text-soft: #b0b0b0;
+        --cp-accent: #fd8ea1;
+        --cp-accent-hover: #fb7b91;
+        --cp-accent-soft: rgba(253, 142, 161, 0.14);
+        --cp-accent-fg: #1a1a1a;
+        --cp-success: #4ade80;
+        --cp-danger: #f87171;
+        --cp-warning: #fbbf24;
+        --cp-link: #4da6ff;
+        --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+        --cp-overlay: rgba(41, 41, 41, 0.88);
+        --cp-panel: rgba(41, 41, 41, 0.72);
+        --cp-panel-strong: rgba(41, 41, 41, 0.96);
+        --cp-sheen: rgba(255, 255, 255, 0.04);
+        --cp-highlight: rgba(253, 142, 161, 0.12);
+      }
+    </style>
+    <link rel="stylesheet" href="./assets/site.css">
+    <link rel="icon" href="data:,">
+    <script type="module" src="./assets/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" href="./" aria-label="Assessments home">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="26" height="26" rx="7" stroke="currentColor" stroke-width="1.5"></rect>
+            <path d="m10 16 4 4 8-9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span>Assessments</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="current" href="#library">Library</a>
+          <a href="#before-you-begin">Before you begin</a>
+        </nav>
+        <div class="appearance needs-js">
+          <label for="theme">Theme</label>
+          <select id="theme" disabled>
+            <option value="system">Device</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+      </div>
+      <p class="shell theme-notice" id="theme-notice" role="status" hidden></p>
+    </header>
+
+    <main class="shell" id="main" tabindex="-1">
+      <section id="library" aria-labelledby="library-title">
+        <div class="intro">
+          <p class="eyebrow"><span class="eyebrow-mark" aria-hidden="true"></span>Technical reviews</p>
+          <h1 id="library-title">Browse the library</h1>
+          <p class="intro-text">Choose a review. Check its scope and requirements before you start.</p>
+        </div>
+
+        <noscript>
+          <style>.needs-js { display: none !important; }</style>
+          <div class="message-panel">
+            <h2>JavaScript is needed to show the catalog</h2>
+            <p>You can also browse the <a href="https://github.com/chadhage/assessments">repository</a> directly.</p>
+          </div>
+        </noscript>
+
+        <form class="filter-bar needs-js" id="filters" role="search" aria-label="Filter assessments" hidden>
+          <div class="search-field">
+            <label for="search">Search</label>
+            <div class="search-input">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.5"></circle>
+                <path d="m16 16 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+              </svg>
+              <input id="search" name="search" type="search" placeholder="Name or keyword" autocomplete="off">
+            </div>
+          </div>
+          <div class="filter-field">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="">All topics</option>
+            </select>
+          </div>
+          <div class="filter-field">
+            <label for="platform">Platform</label>
+            <select id="platform" name="platform">
+              <option value="">All platforms</option>
+            </select>
+          </div>
+        </form>
+
+        <div class="results-meta needs-js">
+          <p id="result-count" role="status" aria-live="polite" aria-atomic="true">Loading catalog...</p>
+          <button class="text-button" id="clear-filters" type="button" hidden>Clear filters</button>
+        </div>
+
+        <div class="assessment-grid needs-js" id="assessment-list"></div>
+
+        <div class="empty-state needs-js" id="empty-catalog" hidden>
+          <div class="empty-icon">
+            <svg viewBox="0 0 32 32" fill="none" aria-hidden="true">
+              <rect x="7" y="5" width="18" height="23" rx="3" stroke="currentColor" stroke-width="1.5"></rect>
+              <path d="M12 5V3h8v2M12 12h8M12 17h8M12 22h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </div>
+          <h2>No assessments published yet</h2>
+          <a class="inline-link" href="https://github.com/chadhage/assessments#adding-an-assessment">How to add an entry <span aria-hidden="true">&rarr;</span></a>
+        </div>
+
+        <div class="message-panel no-matches needs-js" id="no-matches" hidden>
+          <h2>No matches</h2>
+          <p>Try another keyword or remove a filter.</p>
+        </div>
+
+        <div class="message-panel error-panel needs-js" id="catalog-error" role="alert" hidden>
+          <h2>The catalog could not be loaded</h2>
+          <p id="catalog-error-detail"></p>
+          <button class="button" id="retry" type="button">Try again</button>
+        </div>
+      </section>
+
+      <section class="preflight" id="before-you-begin" aria-labelledby="preflight-title">
+        <div class="section-heading">
+          <h2 id="preflight-title">Before you begin</h2>
+          <span class="section-rule" aria-hidden="true"></span>
+        </div>
+        <ol class="guidance-grid">
+          <li>
+            <span class="step-number" aria-hidden="true">01</span>
+            <div>
+              <h3>Set the scope</h3>
+              <p>Identify the environment and controls you intend to review.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">02</span>
+            <div>
+              <h3>Check access</h3>
+              <p>Read permission, licensing, and tooling requirements.</p>
+            </div>
+          </li>
+          <li>
+            <span class="step-number" aria-hidden="true">03</span>
+            <div>
+              <h3>Review impact</h3>
+              <p>Inspect any commands that could change a configuration.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <p>This directory does not connect to your environment.</p>
+        <a href="https://github.com/chadhage/assessments">Repository <span aria-hidden="true">&nearr;</span></a>
+      </div>
+    </footer>
+
+    <template id="assessment-card">
+      <article class="assessment-card">
+        <p class="card-topic"></p>
+        <h2>
+          <a class="assessment-link">
+            <span class="card-title"></span>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+          </a>
+        </h2>
+        <p class="card-description"></p>
+        <ul class="card-meta" aria-label="Resource details">
+          <li class="card-platform"></li>
+          <li class="card-format"></li>
+        </ul>
+      </article>
+    </template>
+  </body>
+</html>

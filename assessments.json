@@ -1,0 +1,20 @@
+[
+  {
+    "title": "Identity & security check-in",
+    "description": "Review access controls, device policies, authentication, and security maturity across Microsoft Entra, Microsoft 365, and Azure.",
+    "topic": "Identity, security & compliance",
+    "platform": "Microsoft",
+    "format": "Web app",
+    "href": "identity-security-compliance/microsoft/20261216-a/index.html",
+    "tags": [
+      "Entra ID",
+      "Microsoft 365",
+      "Azure",
+      "Conditional Access",
+      "MFA",
+      "BYOD",
+      "Well-Architected",
+      "security maturity"
+    ]
+  }
+]

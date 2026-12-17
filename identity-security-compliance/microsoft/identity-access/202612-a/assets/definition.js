@@ -1278,6 +1278,7 @@ export default defineAssessment("isc.microsoft.identity-access.202612-a", [
         "help": "",
         "where": "",
         "src": "Maturity L1",
+        "noneOption": "None of these controls are implemented",
         "opts": [
           "Security built into development (code reviews, automated scans)",
           "Identity managed by an identity provider such as Microsoft Entra",
@@ -1295,6 +1296,7 @@ export default defineAssessment("isc.microsoft.identity-access.202612-a", [
         "help": "",
         "where": "",
         "src": "Maturity L2",
+        "noneOption": "None of these controls are implemented",
         "opts": [
           "All changes deployed through standard pipelines",
           "Maintenance and patching plan, including emergency fixes",
@@ -1312,6 +1314,7 @@ export default defineAssessment("isc.microsoft.identity-access.202612-a", [
         "help": "",
         "where": "",
         "src": "Maturity L3",
+        "noneOption": "None of these controls are implemented",
         "opts": [
           "Threat modeling in the development lifecycle",
           "Network traffic flows classified",
@@ -1328,6 +1331,7 @@ export default defineAssessment("isc.microsoft.identity-access.202612-a", [
         "help": "",
         "where": "",
         "src": "Maturity L4",
+        "noneOption": "None of these controls are implemented",
         "opts": [
           "Security baseline reviewed and refined continuously",
           "Monitoring tuned using production data",
@@ -1344,6 +1348,7 @@ export default defineAssessment("isc.microsoft.identity-access.202612-a", [
         "help": "",
         "where": "",
         "src": "Maturity L5",
+        "noneOption": "None of these controls are implemented",
         "opts": [
           "Specialized protection evaluated (DDoS, automated DLP, confidential computing)",
           "SIEM and SOAR in use (for example, Microsoft Sentinel)",

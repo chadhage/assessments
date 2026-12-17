@@ -4,7 +4,7 @@ import {
   PROFILE_KEY, CONTEXT_KEY, LEGACY_KEY, CONTEXT_FIELDS, now, loadProfile, saveProfile,
   profileIssues, loadContext, saveContext, loadState, saveState, emptyState, stateKey,
   migrateLegacy, visibleQuestions, answerIssues, needsFollowUp, progress,
-  updateAnswer, makeExport, mergeImport, csvExport,
+  updateAnswer, makeExport, mergeImport, csvExport, maturityLevel,
 } from "./common.js";
 
 const root = new URL("../../", import.meta.url);
@@ -22,6 +22,7 @@ let state;
 let storage;
 let activeSave = null;
 let unsavedChanges = false;
+let pendingSaves = 0;
 const loaded = new Map();
 
 function el(tag, attributes = {}, ...children) {
@@ -113,18 +114,38 @@ async function getDefinition(item) {
   return loaded.get(item.id);
 }
 
-function saveResponses() {
+function withResponseLock(item, action) {
+  if (!navigator.locks?.request) {
+    throw new Error("Safe saving requires a browser with Web Locks support over HTTPS or the local HTTP preview.");
+  }
+  // Serialize the version check and write; localStorage has no compare-and-swap.
+  return navigator.locks.request(stateKey(item), action);
+}
+
+async function saveResponses(reset = false) {
+  const localState = state;
+  pendingSaves++;
+  unsavedChanges = true;
+  document.getElementById("isc-save-state").textContent = "Saving...";
+  let saved = false;
   try {
-    state = saveState(storage, definition, state);
-    unsavedChanges = false;
-    document.getElementById("isc-save-state").textContent = "Saved in this browser";
+    await withResponseLock(definition, () => {
+      const next = saveState(storage, definition, reset ? emptyState(definition) : localState, localState);
+      Object.assign(localState, next);
+    });
+    saved = true;
     return true;
   } catch (error) {
-    unsavedChanges = true;
     console.error("Responses could not be saved.", error);
     document.getElementById("isc-save-state").textContent = "Not saved";
-    showNotice("Browser storage could not save these changes. Keep this page open and download a progress file.", true);
+    showNotice(`${error.message} Keep this page open and download a full progress file before leaving.`, true);
     return false;
+  } finally {
+    pendingSaves--;
+    if (saved && !pendingSaves) {
+      unsavedChanges = false;
+      document.getElementById("isc-save-state").textContent = "Saved in this browser";
+    }
   }
 }
 
@@ -461,10 +482,21 @@ function renderQuestion(id) {
   } else if (question.opts) {
     const chosen = new Set(question.type === "multi" ? previous.v ?? [] : [previous.v]);
     const options = el("fieldset", { class: "option-list" }, el("legend", { class: "sr-only", text: question.text }));
-    const inputs = question.opts.map((choice, optionIndex) => {
+    const choices = question.noneOption ? [...question.opts, question.noneOption] : question.opts;
+    const inputs = choices.map((choice, optionIndex) => {
       const input = el("input", { type: question.type === "multi" ? "checkbox" : "radio", name: "choice",
         value: choice, checked: chosen.has(choice), id: `choice-${optionIndex}` });
-      input.addEventListener("change", () => { errors.hidden = true; capture(); });
+      input.addEventListener("change", () => {
+        if (input.checked && question.noneOption) {
+          for (const other of inputs) {
+            if (other !== input && (choice === question.noneOption || other.value === question.noneOption)) {
+              other.checked = false;
+            }
+          }
+        }
+        errors.hidden = true;
+        capture();
+      });
       options.append(el("label", { class: "option", for: input.id }, input, el("span", { text: choice })));
       return input;
     });
@@ -561,12 +593,8 @@ function renderReview() {
     })));
   const identityResults = [];
   if (definition.legacy) {
-    const levels = definition.sections.find((section) => section.id === "mm")?.qs.filter((question) => /^mm\.L\d$/u.test(question.id)) ?? [];
-    let level = 0;
-    for (const [index, question] of levels.entries()) {
-      if (level === index && (state.answers[question.id]?.v?.length ?? 0) / question.opts.length >= 0.8) level++;
-    }
-    if (levels.some((question) => state.answers[question.id]?.v?.length)) {
+    const level = maturityLevel(definition, state);
+    if (level !== null) {
       identityResults.push(el("p", { class: "fine", text: `Indicative self-reported maturity: ${level ? `Level ${level}` : "below Level 1"}. This is separate from response completion and is not an evidence-validated rating.` }));
     }
   }
@@ -580,10 +608,9 @@ function renderReview() {
     identityResults, sections,
     el("details", { class: "danger-zone" }, el("summary", { text: "Reset this assessment" }),
       el("p", { text: "Shared details and other assessments will not be removed." }),
-      button("Remove these responses", () => {
+      button("Remove these responses", async () => {
         if (!confirm("Remove this assessment's responses from this browser? Download a progress file first. Other assessments and your shared details will be kept.")) return;
-        state = saveState(storage, definition, emptyState(definition));
-        go("");
+        if (await saveResponses(true)) go("");
       }, "button")));
 }
 
@@ -647,13 +674,16 @@ function importFile() {
         if (!item) throw new TypeError(`${file.name}: the assessment is not recognized.`);
         if (entry && item.id !== entry.id) throw new TypeError(`${file.name}: open the matching assessment before importing this file.`);
         const target = await getDefinition(item);
-        const existing = entry ? state : loadState(storage, target);
         const incomingProfile = pack.profile ?? pack.exportedBy;
-        const merged = mergeImport(target, existing, pack, profile);
-        if (!profile && profileIssues(incomingProfile).length === 0) profile = saveProfile(storage, incomingProfile);
-        const saved = saveState(storage, target, merged.state);
-        if (entry) state = saved;
-        else returnEntry = item;
+        const merged = await withResponseLock(target, () => {
+          const existing = entry ? state : loadState(storage, target);
+          const result = mergeImport(target, existing, pack, profile);
+          if (!profile && profileIssues(incomingProfile).length === 0) profile = saveProfile(storage, incomingProfile);
+          const saved = saveState(storage, target, result.state);
+          if (entry) Object.assign(state, saved);
+          else returnEntry = item;
+          return result;
+        });
         messages.push(`${file.name}: ${merged.merged} loaded, ${merged.kept} newer/equal responses kept${merged.skipped.length ? `; unsupported questions skipped: ${merged.skipped.join(", ")}` : ""}. Shared environment notes were not overwritten.`);
       }
       updateHeader();
@@ -708,7 +738,8 @@ async function start() {
   }
   storage = window.localStorage;
   identityDefinition = await getDefinition(findAssessment(LEGACY_INSTRUMENT_ID));
-  const migration = migrateLegacy(storage, identityDefinition);
+  const migration = storage.getItem(LEGACY_KEY) !== null && storage.getItem(stateKey(identityDefinition)) === null
+    ? await withResponseLock(identityDefinition, () => migrateLegacy(storage, identityDefinition)) : null;
   profile = loadProfile(storage);
   context = loadContext(storage);
   updateHeader();
@@ -726,7 +757,7 @@ async function start() {
   }
   definition = await getDefinition(entry);
   state = loadState(storage, definition);
-  saveResponses();
+  document.getElementById("isc-save-state").textContent = "Responses save in this browser";
   document.title = `${definition.title} | Unofficial assessments`;
   document.getElementById("isc-sections").addEventListener("click", renderSections);
   document.getElementById("isc-review").addEventListener("click", () => go("review"));
@@ -742,6 +773,9 @@ async function start() {
 }
 
 window.addEventListener("storage", (event) => {
+  if (definition && (event.key === stateKey(definition) || event.key === null)) {
+    showNotice("Another tab changed this assessment's saved responses. Reload before editing. If you have unsaved work here, download full progress before reloading.", true);
+  }
   if (event.key !== PROFILE_KEY && event.key !== CONTEXT_KEY) return;
   try {
     profile = loadProfile(storage);

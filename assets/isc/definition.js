@@ -99,6 +99,11 @@ export function validateDefinition(definition) {
           || question.opts.some((choice) => typeof choice !== "string"))) {
         throw new TypeError(`${question.id} needs choices.`);
       }
+      if (question.noneOption !== undefined
+        && (question.type !== "multi" || typeof question.noneOption !== "string"
+          || !question.noneOption.trim() || question.opts.includes(question.noneOption))) {
+        throw new TypeError(`${question.id} needs a separate none-implemented choice.`);
+      }
       if (question.type === "record") {
         if (!["context", "capability"].includes(question.kind)) throw new TypeError(`${question.id} needs a question kind.`);
         if (!Array.isArray(question.requirementIds) || !question.requirementIds.length

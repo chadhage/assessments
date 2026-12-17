@@ -6,7 +6,7 @@ import { defineAssessment, recordQuestion, rowsField, textField } from "../asset
 import {
   PROFILE_KEY, LEGACY_KEY, saveProfile, loadProfile, loadContext, migrateLegacy,
   loadState, saveState, stateKey, emptyState, answerIssues, progress, needsFollowUp,
-  visibleQuestions, normalizeAnswer, updateAnswer, mergeImport, makeExport, csvExport,
+  visibleQuestions, normalizeAnswer, updateAnswer, mergeImport, makeExport, csvExport, maturityLevel,
 } from "../assets/isc/common.js";
 
 class MemoryStorage {
@@ -47,6 +47,44 @@ test("one shared profile is reusable while assessment responses remain isolated"
   assert.deepEqual(loadState(storage, structured).answers, {});
   assert.notEqual(stateKey(identity), stateKey(structured));
   assert.equal(loadProfile(storage).org, profile.org);
+});
+
+test("stale saves preserve the stored answers and leave local work available for recovery", () => {
+  const storage = new MemoryStorage();
+  saveState(storage, identity, emptyState(identity));
+  const firstTab = loadState(storage, identity);
+  const staleTab = loadState(storage, identity);
+  firstTab.answers["p.tenants"] = { v: "1", at: timestamp, by: profile.name };
+  saveState(storage, identity, firstTab);
+  staleTab.answers["p.users"] = { v: "< 1,000", at: timestamp, by: profile.name };
+
+  assert.throws(() => saveState(storage, identity, staleTab), /another tab/);
+  assert.deepEqual(Object.keys(loadState(storage, identity).answers), ["p.tenants"]);
+  assert.equal(staleTab.answers["p.users"].v, "< 1,000");
+
+  const recovered = mergeImport(identity, loadState(storage, identity),
+    makeExport(identity, staleTab, profile, {}), profile);
+  saveState(storage, identity, recovered.state);
+  assert.deepEqual(Object.keys(loadState(storage, identity).answers).sort(), ["p.tenants", "p.users"]);
+});
+
+test("resetting or clearing responses cannot be undone by an older tab", () => {
+  const storage = new MemoryStorage();
+  const original = emptyState(identity);
+  delete original.storageVersion;
+  original.answers["p.tenants"] = { v: "1", at: timestamp, by: profile.name };
+  storage.setItem(stateKey(identity), JSON.stringify(original));
+  const firstTab = loadState(storage, identity);
+  const staleTab = loadState(storage, identity);
+  const reset = saveState(storage, identity, emptyState(identity), firstTab);
+
+  assert.notEqual(reset.runId, original.runId);
+  assert.throws(() => saveState(storage, identity, staleTab), /another tab/);
+  assert.deepEqual(loadState(storage, identity).answers, {});
+
+  storage.values.delete(stateKey(identity));
+  assert.throws(() => saveState(storage, identity, reset), /another tab/);
+  assert.equal(storage.getItem(stateKey(identity)), null);
 });
 
 test("invalid and unavailable profile storage produce errors instead of a pretend saved profile", () => {
@@ -95,6 +133,34 @@ test("a flag alone is unresolved, not a completed answer, and conditional identi
   assert.equal(visibleQuestions(identity, state).some(({ question: item }) => item.id === "ca.compliance"), true);
   state.answers["ca.mdm"].v = "Not centrally managed";
   assert.equal(visibleQuestions(identity, state).some(({ question: item }) => item.id === "ca.compliance"), false);
+});
+
+test("every maturity checklist can record no implemented controls and exchange that response", () => {
+  const state = emptyState(identity);
+  const none = "None of these controls are implemented";
+  for (const item of identity.sections.find((section) => section.id === "mm").qs.filter((item) => item.type === "multi")) {
+    const answer = { v: [none], at: timestamp, by: profile.name };
+    assert.deepEqual(normalizeAnswer(item, answer), answer);
+    assert.deepEqual(answerIssues(item, answer), []);
+    assert.ok(answerIssues(item, { v: [] }).length);
+    assert.throws(() => normalizeAnswer(item, { ...answer, v: [none, item.opts[0]] }), /not both/);
+    state.answers[item.id] = answer;
+  }
+  const restored = mergeImport(identity, emptyState(identity), makeExport(identity, state, profile, {}), profile);
+  assert.deepEqual(restored.state.answers, state.answers);
+});
+
+test("none-implemented answers do not raise maturity or change the existing control thresholds", () => {
+  const state = emptyState(identity);
+  assert.equal(maturityLevel(identity, state), null);
+  const levels = identity.sections.find((section) => section.id === "mm").qs.filter((item) => item.type === "multi");
+  for (const item of levels) state.answers[item.id] = { v: [item.noneOption] };
+  assert.equal(maturityLevel(identity, state), 0);
+  state.answers["mm.L1"] = { v: levels[0].opts.slice(0, 4) };
+  assert.equal(maturityLevel(identity, state), 0);
+  state.answers["mm.L1"] = { v: levels[0].opts.slice(0, 5) };
+  state.answers["mm.L2"] = { v: levels[1].opts.slice(0, 5) };
+  assert.equal(maturityLevel(identity, state), 2);
 });
 
 test("structured responses distinguish missing, unknown, not applicable, and validated states", () => {
@@ -154,6 +220,38 @@ test("full and update exports round-trip structured answers and preserve newer l
   assert.deepEqual(makeExport(structured, state, profile, {}, "update").answers, {});
   const empty = makeExport(structured, emptyState(structured), profile, {});
   assert.deepEqual(mergeImport(structured, emptyState(structured), empty, profile).state.answers, {});
+});
+
+test("imports compare timestamp instants across offsets and equivalent formats", () => {
+  const local = emptyState(structured);
+  local.answers[question.id] = { ...completeAnswer(), at: "2026-12-17T09:00:00.000Z" };
+  for (const [at, shouldMerge] of [
+    ["2026-12-17T10:00:00+02:00", false],
+    ["2026-12-17T11:00:00+02:00", false],
+    ["2026-12-17T09:00:00Z", false],
+    ["2026-12-17T08:00:00-02:00", true],
+  ]) {
+    const incoming = emptyState(structured);
+    incoming.answers[question.id] = { ...completeAnswer(), at, note: "Incoming" };
+    const result = mergeImport(structured, local, makeExport(structured, incoming, profile, {}), profile);
+    assert.equal(result.merged, Number(shouldMerge), at);
+    assert.equal(result.kept, Number(!shouldMerge), at);
+    assert.deepEqual(result.state.answers[question.id], shouldMerge ? incoming.answers[question.id] : local.answers[question.id]);
+  }
+});
+
+test("changed-response exports use timestamp instants rather than text ordering", () => {
+  const state = emptyState(structured);
+  state.lastShareAt = "2026-12-17T10:00:00+02:00";
+  for (const [at, included] of [
+    ["2026-12-17T09:00:00.000Z", true],
+    ["2026-12-17T08:00:00Z", false],
+    ["2026-12-17T09:00:00+02:00", false],
+  ]) {
+    state.answers[question.id] = { ...completeAnswer(), at };
+    assert.deepEqual(Object.keys(makeExport(structured, state, profile, {}, "update").answers),
+      included ? [question.id] : [], at);
+  }
 });
 
 test("cross-assessment, cross-revision, and cross-organization imports are rejected", () => {

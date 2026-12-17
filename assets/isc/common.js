@@ -21,6 +21,13 @@ export function now() {
   return new Date().toISOString();
 }
 
+function timestampValue(value) {
+  if (value === undefined || value === null || value === "") return -Infinity;
+  const timestamp = typeof value === "string" ? Date.parse(value) : NaN;
+  if (Number.isNaN(timestamp)) throw new TypeError("An assessment timestamp is invalid.");
+  return timestamp;
+}
+
 function uniqueId() {
   return globalThis.crypto?.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
@@ -97,6 +104,7 @@ export function emptyState(definition) {
     familyId: definition.familyId,
     revision: definition.revision,
     runId: uniqueId(),
+    storageVersion: 0,
     createdAt: now(),
     updatedAt: now(),
     answers: {},
@@ -145,9 +153,13 @@ export function normalizeAnswer(question, value) {
       throw new TypeError(`${question.id} has an invalid evidence status.`);
     }
   } else if (question.type === "multi") {
+    const choices = question.noneOption ? [...question.opts, question.noneOption] : question.opts;
     if (answer.v !== undefined
-      && (!Array.isArray(answer.v) || answer.v.some((choice) => !question.opts.includes(choice)))) {
+      && (!Array.isArray(answer.v) || answer.v.some((choice) => !choices.includes(choice)))) {
       throw new TypeError(`${question.id} has an unsupported selection.`);
+    }
+    if (question.noneOption && answer.v?.includes(question.noneOption) && answer.v.length !== 1) {
+      throw new TypeError(`${question.id}: choose no implemented controls or individual controls, not both.`);
     }
   } else {
     assertText(answer.v, `${question.id} answer`);
@@ -184,7 +196,9 @@ export function loadState(storage, definition) {
   const value = parseStored(raw, `${definition.title} responses`);
   if (!isObject(value) || value.schema !== 2 || value.instrumentId !== definition.id
     || value.familyId !== definition.familyId || !isObject(value.answers)
-    || !Array.isArray(value.shares) || typeof value.runId !== "string") {
+    || !Array.isArray(value.shares) || typeof value.runId !== "string"
+    || (value.storageVersion !== undefined
+      && (!Number.isSafeInteger(value.storageVersion) || value.storageVersion < 1))) {
     throw new TypeError("Saved responses do not match this assessment.");
   }
   const map = questionMap(definition);
@@ -192,12 +206,24 @@ export function loadState(storage, definition) {
     if (!map.has(id)) throw new TypeError(`Saved responses contain an unsupported question: ${id}`);
     normalizeAnswer(map.get(id), answer);
   }
-  return value;
+  return { ...value, storageVersion: value.storageVersion ?? 1 };
 }
 
-export function saveState(storage, definition, state) {
+export class StateConflictError extends Error {
+  constructor() {
+    super("This assessment changed in another tab. Your local changes have not overwritten the saved responses. Download full progress, then reload and import that file to recover your unsaved answers.");
+    this.name = "StateConflictError";
+  }
+}
+
+export function saveState(storage, definition, state, expected = state) {
   if (state.instrumentId !== definition.id || state.schema !== 2) throw new TypeError("Cannot save responses under another assessment.");
-  const next = { ...state, updatedAt: now() };
+  const current = storage.getItem(stateKey(definition)) === null ? null : loadState(storage, definition);
+  if (current ? current.storageVersion !== expected.storageVersion || current.runId !== expected.runId
+    : expected.storageVersion !== 0) {
+    throw new StateConflictError();
+  }
+  const next = { ...state, storageVersion: (current?.storageVersion ?? 0) + 1, updatedAt: now() };
   storage.setItem(stateKey(definition), JSON.stringify(next));
   return next;
 }
@@ -296,9 +322,22 @@ export function progress(definition, state) {
   };
 }
 
+export function maturityLevel(definition, state) {
+  const levels = definition.sections.find((section) => section.id === "mm")?.qs
+    .filter((question) => /^mm\.L\d$/u.test(question.id)) ?? [];
+  if (!levels.some((question) => state.answers[question.id]?.v?.length)) return null;
+  let level = 0;
+  for (const [index, question] of levels.entries()) {
+    const selected = new Set(state.answers[question.id]?.v ?? []);
+    const implemented = question.opts.filter((choice) => selected.has(choice)).length;
+    if (level === index && implemented / question.opts.length >= 0.8) level++;
+  }
+  return level;
+}
+
 export function makeExport(definition, state, profile, context, mode = "full") {
   const answers = Object.fromEntries(Object.entries(state.answers).filter(([, answer]) =>
-    mode !== "update" || !state.lastShareAt || (answer.at ?? "") > state.lastShareAt));
+    mode !== "update" || !state.lastShareAt || timestampValue(answer.at) > timestampValue(state.lastShareAt)));
   return {
     schema: 2,
     instrumentId: definition.id,
@@ -338,7 +377,7 @@ export function mergeImport(definition, state, pack, profile) {
     const answer = normalizeAnswer(map.get(id), raw);
     if (!answer.at) throw new TypeError(`${id} is missing its answer timestamp.`);
     const existing = result.answers[id];
-    if (!existing || answer.at > (existing.at ?? "")) { result.answers[id] = answer; merged++; }
+    if (!existing || timestampValue(answer.at) > timestampValue(existing.at)) { result.answers[id] = answer; merged++; }
     else kept++;
   }
   const recognizedEmpty = Object.keys(pack.answers).length === 0

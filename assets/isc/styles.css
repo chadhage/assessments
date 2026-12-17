@@ -21,6 +21,8 @@ button:disabled, select:disabled { cursor: default; }
 a { color: var(--cp-accent); text-underline-offset: 4px; }
 a:hover { color: var(--cp-accent-hover); }
 :focus-visible { outline: 2px solid var(--cp-accent); outline-offset: 4px; }
+/* Views focus this landmark for assistive technology; controls keep their rings. */
+#isc-main:focus { outline: none; }
 h1, h2, h3, p { margin-top: 0; }
 h1 { margin-bottom: 16px; font-size: clamp(28px, 3.6vw, 44px); font-weight: 600; line-height: 1.2; letter-spacing: -0.035em; overflow-wrap: anywhere; }
 h2 { font-size: 19px; line-height: 1.4; font-weight: 600; }

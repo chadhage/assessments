@@ -55,6 +55,10 @@ and exports. Sections provides direct navigation within a review. Response
 completion, capability state, and evidence confidence are reported separately.
 Nothing scans an environment or sends responses automatically.
 
+The five maturity checklists include a mutually exclusive **None of these controls
+are implemented** choice. It records a complete response without adding an
+implemented control or changing the existing maturity thresholds.
+
 Use GitHub Pages or the local HTTP preview. Direct `file://` entry pages show
 preview instructions: separate local files cannot reliably share browser storage.
 Using another browser, device, hostname, or port creates a separate storage area.
@@ -117,8 +121,16 @@ changes.
 
 ### Progress files and privacy
 
+Response saves use browser Web Locks and version checks to prevent simultaneous
+tabs from overwriting one another. Use a current browser on HTTPS or the local
+HTTP preview. If another tab changes the same assessment, a stale save is rejected
+and your local edits remain available in that tab. Download **full progress**,
+reload, and import the file to merge your unsaved answers with the saved responses.
+Resets and imports use the same protection.
+
 Full and changed-response JSON downloads identify the instrument and revision.
-Imports retain newer local answers and report skipped legacy questions. Earlier
+Imports compare timestamp instants, including time-zone offsets, retain newer or
+equally recent local answers, and report skipped legacy questions. Earlier
 schema-1 files are supported in the identity assessment only; schema-2 files must
 match the assessment and revision. Cross-revision import needs an explicit,
 reviewed migration rather than an assumed conversion.
@@ -179,7 +191,7 @@ generated assessment routes, and public license/notice content.
 
 ## License and notices
 
-Copyright (c) 2026 Chad Hage. Original project code is licensed under the
+Copyright (c) 2026 Microsoft Corporation. Original project code is licensed under the
 [MIT License](./LICENSE).
 
 [NOTICE](./NOTICE) contains the unofficial-project disclaimer and Microsoft

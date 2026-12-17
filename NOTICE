@@ -1,16 +1,15 @@
 Unofficial assessment tools for Microsoft technologies
 
-This is an independently maintained project, not an official Microsoft
-assessment program. References to Microsoft and its products identify the
-technologies assessed; they do not imply Microsoft sponsorship, endorsement,
-or certification.
+These are unofficial assessment tools for Microsoft technologies, not an
+official Microsoft assessment program. Product references identify the
+technologies assessed; they do not imply Microsoft endorsement or certification.
 
 Results are informational and reflect the responses and evidence supplied.
 They are not a security audit, certification, or guarantee of compliance or
 security.
 
-Copyright (c) 2026 Chad Hage. Original project code is provided under the MIT
-License in the accompanying LICENSE file.
+Copyright (c) 2026 Microsoft Corporation. Original project code is provided
+under the MIT License in the accompanying LICENSE file.
 
 Microsoft and the Microsoft product and service names referenced by this
 project are trademarks or registered trademarks of the Microsoft group of

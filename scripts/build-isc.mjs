@@ -56,7 +56,7 @@ await page("legal.html", {
         <div class="page-heading">
           <p class="eyebrow">Project information</p>
           <h1>Notices and license</h1>
-          <p class="lede">Independent assessment tools for Microsoft technologies.</p>
+          <p class="lede">Unofficial assessment tools for Microsoft technologies.</p>
         </div>
         <section aria-labelledby="notice-title">
           <h2 id="notice-title">Project notice</h2>

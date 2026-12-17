@@ -112,6 +112,9 @@ test("the public legal page contains the complete source notices and license wit
 });
 
 test("the launcher and every assessment entry disclose unofficial status and retain project-relative legal links", async () => {
+  const license = await readFile(new URL("LICENSE", root), "utf8");
+  const copyright = license.match(/^Copyright \(c\) (.+)$/mu)?.[1]?.trim();
+  assert.ok(copyright, "The license must identify the copyright holder");
   const pages = [
     new URL("index.html", root),
     new URL("identity-security-compliance/index.html", root),
@@ -122,6 +125,8 @@ test("the launcher and every assessment entry disclose unofficial status and ret
   const project = new URL("https://example.com/assessments/");
   for (const page of pages) {
     const html = await readFile(page, "utf8");
+    const credit = html.match(/<p class="legal-credit">&copy; ([^<]+)<\/p>/u)?.[1];
+    assert.equal(credit, `${copyright}.`, `Stale copyright attribution in ${page.href}`);
     const disclaimer = html.match(/<p class="[^"]*\bproject-disclaimer\b[^"]*">([\s\S]*?)<\/p>/u)?.[1];
     assert.match(disclaimer ?? "", /unofficial assessments for Microsoft technologies/iu, page.href);
     const links = [...html.matchAll(/href="([^"]*legal\.html(?:#license)?)"/gu)];
@@ -135,5 +140,9 @@ test("the launcher and every assessment entry disclose unofficial status and ret
       hosted.hash = "";
       assert.equal(hosted.href, new URL("legal.html", project).href);
     }
+  }
+  for (const file of ["NOTICE", "README.md"]) {
+    const text = await readFile(new URL(file, root), "utf8");
+    assert.ok(text.includes(`Copyright (c) ${copyright}`), `Stale copyright attribution in ${file}`);
   }
 });

@@ -133,12 +133,13 @@ test("the public legal page contains the complete source notices and license wit
   assert.doesNotMatch(html, /<script[^>]+(?:boot|runtime|redirect)\.js/iu);
 });
 
-test("the launcher and every assessment entry disclose unofficial status and retain project-relative legal links", async () => {
+test("public entry pages retain author credit, unofficial status, and project-relative legal links", async () => {
   const license = await readFile(new URL("LICENSE", root), "utf8");
   const copyright = license.match(/^Copyright \(c\) (.+)$/mu)?.[1]?.trim();
   assert.ok(copyright, "The license must identify the copyright holder");
   const pages = [
     new URL("index.html", root),
+    new URL("legal.html", root),
     new URL("identity-security-compliance/index.html", root),
     new URL("identity-security-compliance/microsoft/index.html", root),
     new URL("identity-security-compliance/microsoft/20261216-a/index.html", root),
@@ -148,6 +149,8 @@ test("the launcher and every assessment entry disclose unofficial status and ret
   const project = new URL("https://example.com/assessments/");
   for (const page of pages) {
     const html = await readFile(page, "utf8");
+    const author = html.match(/<p class="author-credit">([^<]+)<\/p>/u)?.[1];
+    assert.equal(author, "Chad Hage | Sr. Cloud Solutions Architect, Microsoft", `Missing or incorrect author credit in ${page.href}`);
     const credit = html.match(/<p class="legal-credit">&copy; ([^<]+)<\/p>/u)?.[1];
     assert.equal(credit, `${copyright}.`, `Stale copyright attribution in ${page.href}`);
     const disclaimer = html.match(/<p class="[^"]*\bproject-disclaimer\b[^"]*">([\s\S]*?)<\/p>/u)?.[1];

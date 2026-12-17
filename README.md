@@ -2,14 +2,19 @@
 
 This repo houses all the assessments that I've authored.
 
+These are unofficial assessments for Microsoft technologies, not an official
+Microsoft assessment program. Product references do not imply Microsoft
+sponsorship, endorsement, or certification. Results are informational and do not
+establish compliance or guarantee security.
+
 ## Library
 
 The root [microsite](./index.html) lists published assessments with search, topic,
 and platform filters. It follows the device appearance by default, falls back to
 light when unavailable, and remembers an explicit light or dark choice.
 
-- [Identity & security check-in](./identity-security-compliance/microsoft/20261216-a/index.html):
-  Microsoft Entra, Microsoft 365, device access, authentication, and security maturity.
+- [Microsoft identity, security & compliance](./identity-security-compliance/microsoft/index.html):
+  an instructional gateway to focused reviews, with one shared respondent profile.
 
 ## Local preview
 
@@ -38,9 +43,99 @@ GitHub Pages publishes the repository root from `main`. Updates pushed to that
 branch deploy automatically. The [.nojekyll](./.nojekyll) marker disables Jekyll
 processing.
 
+## Microsoft ISC collection
+
+The collection opens with instructions, then asks for name, work email,
+organization, and an optional business unit. These details are stored once per
+browser/site and reused by every assessment in the collection. They can be edited
+from the shared header. Optional environment notes are also shared.
+
+Each assessment has its own answers, progress, notes, flags, evidence references,
+and exports. Sections provides direct navigation within a review. Response
+completion, capability state, and evidence confidence are reported separately.
+Nothing scans an environment or sends responses automatically.
+
+Use GitHub Pages or the local HTTP preview. Direct `file://` entry pages show
+preview instructions: separate local files cannot reliably share browser storage.
+Using another browser, device, hostname, or port creates a separate storage area.
+This profile is not an authenticated account or an access-control boundary.
+
+The directory convention is:
+
+```text
+identity-security-compliance\
+  microsoft\
+    index.html
+    <literal-subtopic>\
+      <yyyymm>-<revision>\
+        index.html
+        assets\
+          definition.js
+```
+
+For example, `ai-discovery-governance\202612-a` is an initial December 2026
+assessment. Use `202612-b` for a revision authored in the same month, followed by
+further alphabetic revisions as needed. Revision sequences are per subtopic.
+Use a new year/month when appropriate; do not include the day.
+
+The earlier `microsoft\20261216-a\index.html` URL remains a compatibility entry:
+it opens the collection, or preserves a question/review fragment by forwarding it
+to the migrated identity assessment. Existing browser responses under the earlier
+generic identity key are copied without deleting the original record.
+
+### Content and shared application
+
+- [Registry](./assets/isc/registry.js): instrument IDs, literal subtopics, revisions,
+  card metadata, and current/archived entries.
+- [Definition helpers](./assets/isc/definition.js): supported question and field
+  shapes. Every revision pins its full instrument ID.
+- Each assessment's `assets\definition.js`: sections, questions, branching, and
+  requirement mappings.
+- [Requirement registry](./coverage/isc-requirements.js): the 13 topics and 51
+  baseline criteria, with explicit owning instruments and question IDs.
+- [Shared runtime](./assets/isc/runtime.js) and
+  [response helpers](./assets/isc/common.js): profile reuse, isolated response
+  storage, structured answers, reporting, and exchange.
+
+Entry pages and the public [notices and license page](./legal.html) are generated
+from [one template](./assets/isc/page.html) and committed as static HTML. After
+changing the registry, page template, revision metadata, [LICENSE](./LICENSE), or
+[NOTICE](./NOTICE):
+
+```powershell
+npm run build:isc
+npm test
+```
+
+No dependency installation is required. Previewing committed pages requires no
+build. `npm run build:isc -- --check` detects missing or stale generated pages.
+
+Keep old revision entries registered with `archived: true` when superseded so
+their URLs and definitions remain usable. Only current revisions appear on the
+gateway. Do not silently reinterpret an existing question ID when its meaning
+changes.
+
+### Progress files and privacy
+
+Full and changed-response JSON downloads identify the instrument and revision.
+Imports retain newer local answers and report skipped legacy questions. Earlier
+schema-1 files are supported in the identity assessment only; schema-2 files must
+match the assessment and revision. Cross-revision import needs an explicit,
+reviewed migration rather than an assumed conversion.
+
+Importing a file from another organization is rejected until the shared details
+are reviewed. CSV expands structured inventories into readable field/record rows.
+Share actions download files or copy a summary; no recipient is contacted
+automatically, and respondent details are not put into navigation URLs.
+
+Keep backups before clearing browser data. Do not commit respondent exports,
+credentials, confidential case material, actual supplier reports, or sensitive
+evidence. Use sanitized evidence references; browser storage is not a secure
+document repository.
+
 ## Adding an assessment
 
-1. Add the assessment files under the appropriate topic and platform folder.
+1. Add the assessment files under `topic\vendor\subtopic\yyyymm-revision`.
 2. Add an entry to [assessments.json](./assessments.json).
 3. Run `npm test` and check the link in the local preview.
 
@@ -53,7 +148,7 @@ Entry structure (the path below is illustrative; create the destination first):
   "topic": "Identity",
   "platform": "Microsoft",
   "format": "Guide",
-  "href": "identity-security-and-compliance/microsoft/access-review/index.html",
+  "href": "identity-security-compliance/microsoft/privileged-access/202612-a/index.html",
   "tags": ["roles", "permissions"]
 }
 ```
@@ -78,4 +173,17 @@ npm test
 ```
 
 Tests cover combined search and filters, catalog validation, local destinations,
-and theme detection, fallback, persistence, and device changes.
+theme detection and persistence, shared-profile reuse, legacy migration, isolated
+response storage, structured validation, JSON/CSV exchange, coverage mappings,
+generated assessment routes, and public license/notice content.
+
+## License and notices
+
+Copyright (c) 2026 Chad Hage. Original project code is licensed under the
+[MIT License](./LICENSE).
+
+[NOTICE](./NOTICE) contains the unofficial-project disclaimer and Microsoft
+trademark attribution. Microsoft and other referenced product names remain the
+property of their respective owners. The project license does not grant Microsoft
+trademark rights; see the
+[Microsoft Trademark and Brand Guidelines](https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks).

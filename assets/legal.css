@@ -1,0 +1,50 @@
+.project-disclaimer {
+  margin-block: 16px 0;
+  color: var(--cp-readable-muted);
+  font-size: 13px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.footer-inner {
+  flex-wrap: wrap;
+}
+
+.footer-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+.legal-credit {
+  margin-block: 4px 0;
+  color: var(--cp-readable-muted);
+}
+
+.legal-document {
+  max-width: 900px;
+}
+
+.notice-text,
+.license-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--cp-text);
+}
+
+.notice-text {
+  font: inherit;
+}
+
+.license-text {
+  font: 14px/1.7 Consolas, "Courier New", Courier, monospace;
+}
+
+.legal-document section {
+  margin-top: 40px;
+}
+
+[data-page="legal"] .progress-bar {
+  display: none;
+}

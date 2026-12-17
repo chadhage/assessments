@@ -1,0 +1,26 @@
+{
+  "app": "Microsoft Identity & Security Assessment",
+  "schema": 1,
+  "assessmentId": "synthetic-legacy-run",
+  "kind": "full",
+  "exportedAt": "2026-12-16T12:00:00.000Z",
+  "exportedBy": {
+    "name": "Legacy fixture reviewer",
+    "email": "reviewer@example.com",
+    "org": "Contoso",
+    "unit": "IT"
+  },
+  "owners": {},
+  "answers": {
+    "a.emp": {
+      "v": "75\u201399%",
+      "at": "2026-12-16T12:00:00.000Z",
+      "by": "Legacy fixture reviewer",
+      "note": "Imported note"
+    },
+    "removed.question": {
+      "v": "Earlier response",
+      "at": "2026-12-16T12:00:00.000Z"
+    }
+  }
+}

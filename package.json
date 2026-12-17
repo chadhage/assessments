@@ -1,9 +1,11 @@
 {
   "name": "assessment-library",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",
+    "build:isc": "node scripts/build-isc.mjs",
     "test": "node --test"
   },
   "engines": {

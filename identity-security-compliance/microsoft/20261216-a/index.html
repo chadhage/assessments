@@ -1,245 +1,117 @@
-<!DOCTYPE html><html lang="en" dir="ltr" class="light"><head><meta charset="utf-8"><meta name="MSRAI_Label_c3feb43e-95d4-42a1-ae97-85d136991a95_AI_Disclosure" content="Made with AI"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light">
-<title>Identity &amp; Security Check-in | Microsoft</title><style>:root{--bg:#0b0a1f;--surface:#15132e;--ink:#f4f3ff;--soft:#b9b5dc;--mute:#7f7aa8;--line:rgba(255,255,255,.10);--accent:#7b6bff;--accent2:#3ee0ff;--ok:#3ee6a8;--flag:#ffc24a;--g:linear-gradient(100deg,#3ee0ff,#7b6bff 55%,#ff4fa8);--font:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif}
-.light{--bg:#f7f7fb;--surface:#fff;--ink:#16143a;--soft:#4a476f;--mute:#8a87a8;--line:#e4e3ef;--accent:#5b4bdf;--accent2:#0a74c9}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
-body{font-size:17px;line-height:1.5}
-button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
-a{color:var(--accent2)}
-:focus-visible{outline:3px solid var(--accent2);outline-offset:3px;border-radius:10px}
-.glow{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(900px 500px at 85% -10%,rgba(123,107,255,.18),transparent 70%),radial-gradient(700px 500px at -10% 110%,rgba(62,224,255,.10),transparent 70%)}
-.light .glow{opacity:.5}
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;height:60px;padding:0 24px;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
-.brand{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
-.msmark{display:grid;grid-template-columns:repeat(2,8px);gap:2px}.msmark i{width:8px;height:8px;display:block}.msmark i:nth-child(1){background:#f25022}.msmark i:nth-child(2){background:#7fba00}.msmark i:nth-child(3){background:#00a4ef}.msmark i:nth-child(4){background:#ffb900}
-.x{color:var(--mute);font-weight:300}.rel{font-weight:800;letter-spacing:.12em}
-.sp{flex:1}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--ok)}
-.tbtn{padding:8px 14px;border-radius:999px;color:var(--soft);font-size:14px;font-weight:600}.tbtn:hover{color:var(--ink);background:var(--line)}
-.prog{position:sticky;top:60px;z-index:10;height:3px;background:var(--line)}.prog i{display:block;height:100%;width:0;background:var(--g);transition:width .5s}
-main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:9vh 24px 120px}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:650;margin:14px 0 14px}
-.qh{font-size:clamp(24px,3.4vw,34px);line-height:1.2;letter-spacing:-.02em;font-weight:600;margin:12px 0 30px}
-.gt{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.sub{color:var(--soft);font-size:19px;margin:0 0 40px}
-.fine{color:var(--mute);font-size:14px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:999px;font-weight:600;font-size:16px;border:1px solid var(--line);background:var(--surface);text-decoration:none;color:var(--ink)}
-.btn.pri{background:var(--accent);border-color:transparent;color:#fff}.btn.pri:hover{filter:brightness(1.1)}
-.btn:disabled{opacity:.4;cursor:default}
-.link{color:var(--soft);font-size:15px;font-weight:600;padding:6px 2px}.link:hover{color:var(--ink)}
-.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.name{display:flex;gap:12px;flex-wrap:wrap}
-input[type=text],textarea{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:17px}
-.name input{flex:1;min-width:220px}
-textarea{min-height:120px;resize:vertical}
-.steps{display:flex;gap:28px;margin:64px 0 0;padding:0;list-style:none;color:var(--soft);font-size:15px;flex-wrap:wrap}
-.steps li{display:flex;align-items:center;gap:10px}.steps b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;background:var(--line);color:var(--ink)}
-.opts{display:flex;flex-direction:column;gap:10px}
-.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:16px 20px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:17px;transition:border-color .15s,background .15s}
-.opt:hover{border-color:var(--accent)}
-.opt kbd{flex:none;width:26px;height:26px;border-radius:7px;border:1px solid var(--line);display:grid;place-items:center;font:600 12px var(--font);color:var(--mute)}
-.opt[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 22%,var(--surface))}
-.opt[aria-pressed=true] kbd{background:var(--accent);color:#fff;border-color:transparent}
-.qfoot{display:flex;align-items:center;gap:22px;margin-top:34px;flex-wrap:wrap}
-.qfoot .sp{flex:1}
-.more{margin-top:22px;padding:20px 22px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--soft);font-size:15px;display:none}
-.more.show{display:block}.more p{margin:0 0 10px}.more .where{font-family:"Cascadia Code",Consolas,monospace;font-size:13.5px}
-.more textarea{min-height:80px;font-size:15px;margin-top:6px}
-.flagged{color:var(--flag)!important}
-.drawer{position:fixed;inset:0;z-index:40;display:none}.drawer.show{display:block}
-.drawer .scrim{position:absolute;inset:0;background:rgba(0,0,0,.5)}
-.drawer .panel{position:absolute;inset-block:0;inset-inline-end:0;width:min(420px,100%);background:var(--bg);border-inline-start:1px solid var(--line);padding:28px 24px;overflow:auto}
-.sec{display:flex;align-items:center;gap:14px;width:100%;text-align:start;padding:13px 10px;border-radius:12px}
-.sec:hover{background:var(--line)}
-.sec .t{flex:1}.sec .t div{font-size:16px;color:var(--ink)}.sec .t small{color:var(--mute);font-size:13px}
-.ring{--p:0;flex:none;width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--accent) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
-.ring::after{content:"";width:18px;height:18px;border-radius:50%;background:var(--bg)}
-.ring.done{background:var(--ok)}.ring.done::after{content:"✓";background:none;color:#05140e;font-size:13px;font-weight:800;display:grid;place-items:center}
-.big{font-size:88px;font-weight:700;letter-spacing:-.05em;line-height:1}
-.stats{display:flex;gap:40px;margin:26px 0 40px;color:var(--soft)}.stats b{display:block;font-size:28px;color:var(--ink)}
-details{margin-top:44px;border-top:1px solid var(--line);padding-top:18px}
-summary{cursor:pointer;color:var(--soft);font-weight:600;list-style:none}summary::-webkit-details-marker{display:none}summary::after{content:" +";color:var(--mute)}details[open] summary::after{content:" –"}
-.heat{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:16px 0}
-.cell{border-radius:10px;padding:10px 6px;text-align:center;font-size:12px;font-weight:700;background:var(--line);color:var(--soft)}
-.c0{background:rgba(255,79,168,.35)}.c1{background:rgba(255,154,60,.35)}.c2{background:rgba(255,194,74,.32)}.c3{background:rgba(62,224,255,.3)}.c4{background:rgba(62,230,168,.4)}
-.lvl{display:grid;grid-template-columns:70px 1fr 44px;gap:12px;align-items:center;font-size:14px;color:var(--soft);margin:8px 0}
-.bar{height:6px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--g)}
-.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:20px;background:rgba(0,0,0,.55)}
-.modal.show{display:grid}.modal .box{width:min(480px,100%);background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:30px}
-.modal h2{font-size:26px;margin:0 0 20px;letter-spacing:-.02em}
-.choice{display:flex;gap:12px;align-items:center;padding:14px 16px;border-radius:14px;border:1px solid var(--line);margin-bottom:10px;cursor:pointer}
-.choice:has(input:checked){border-color:var(--accent);background:var(--surface)}.choice small{color:var(--mute)}
-.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(16px);z-index:60;padding:11px 20px;border-radius:999px;background:var(--surface);border:1px solid var(--line);opacity:0;transition:all .25s;pointer-events:none;font-size:14px}
-.toast.show{opacity:1;transform:translateX(-50%)}
-.hidden{display:none!important}
-.fade{animation:fade .35s ease}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@media(max-width:640px){.top{padding:0 14px}.ttl{display:none}main{padding-top:6vh}.stats{gap:24px}.heat{grid-template-columns:repeat(4,1fr)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{.top,.prog,.glow,.qfoot,.noprint{display:none!important}body{background:#fff;color:#000}}
-
-.how{list-style:none;padding:0;margin:8px 0 44px;display:grid;gap:22px;max-width:560px}
-.how li{display:flex;gap:16px;align-items:flex-start}.how .ic{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--surface);border:1px solid var(--line);font-size:18px}
-.how b{display:block;font-weight:600;font-size:17px}.how li span:not(.ic){color:var(--soft);font-size:15px}
-.form{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px;max-width:640px;margin-top:8px}@media(max-width:640px){.form{grid-template-columns:1fr}}
-.fld{display:grid;gap:8px;font-size:14px;color:var(--soft);font-weight:500}.fld small{color:var(--mute);font-weight:400}
-input[type=email]{width:100%;padding:15px 18px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font-size:17px}
-input.bad{border-color:var(--flag);box-shadow:0 0 0 3px color-mix(in srgb,var(--flag) 25%,transparent)}
-</style></head><body>
-<div class="glow" aria-hidden="true"></div>
-<header class="top"><button class="brand" id="home" type="button" aria-label="Start page"><span class="msmark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Microsoft</button><span class="sp"></span>
-<span class="dot" id="dot" title="Saved in this browser" aria-hidden="true"></span><button class="tbtn" id="bSec" type="button">Sections</button><button class="tbtn" id="bShare" type="button">Save &amp; share</button><button class="tbtn" id="bTheme" type="button" aria-label="Light or dark theme">◐</button></header>
-<div class="prog" aria-hidden="true"><i id="prog"></i></div>
-<main id="main" aria-live="polite"></main>
-<div class="drawer" id="drawer"><div class="scrim" id="scrim"></div><div class="panel" role="dialog" aria-label="Sections"><div class="eyebrow" style="margin:0 10px 14px">Sections</div><div id="secList"></div></div></div>
-<div class="modal" id="share" role="dialog" aria-modal="true" aria-labelledby="shT"><div class="box">
-<div id="s1"><h2 id="shT">Share with Microsoft</h2>
-<label class="choice"><input type="radio" name="m" id="mDelta"><span>What changed <small>· <span id="chCount">0</span> answers</small></span></label>
-<label class="choice"><input type="radio" name="m" id="mFull"><span>Everything so far</span></label>
-<div class="row" style="justify-content:flex-end;margin-top:22px"><button class="link" type="button" data-close>Cancel</button><button class="btn pri" id="shareGo" type="button">Create file</button></div></div>
-<div id="s2" class="hidden"><h2>File downloaded</h2><p style="color:var(--soft);margin:0 0 24px">Attach it to the email, then send.</p>
-<textarea id="sumBox" class="hidden" readonly></textarea>
-<div class="row" style="justify-content:flex-end"><button class="link" id="copy" type="button">Copy summary</button><a class="btn pri" id="mail" href="mailto:Chad.Hage@microsoft.com">Open email</a><button class="link" type="button" data-close>Done</button></div></div>
-</div></div>
-<input type="file" id="fileIn" accept=".json,application/json" multiple class="hidden">
-<div class="toast" id="toast" role="status"></div>
-<script type="application/json" id="bank">[{"id": "profile", "title": "About you and your environment", "who": "Workshop sponsor or IT lead", "mins": 5, "need": "Licensing summary; rough user and device counts", "intro": "Basic context so Microsoft can tailor recommendations. Nothing here is a score.", "src": "Workshop", "qs": [{"id": "p.tenants", "type": "single", "text": "How many Microsoft Entra tenants are in scope?", "help": "", "where": "", "src": "Identity", "opts": ["1", "2–3", "4 or more", "Don't know"]}, {"id": "p.users", "type": "single", "text": "Approximate number of employee identities", "help": "", "where": "", "src": "Workshop", "opts": ["< 1,000", "1,000–5,000", "5,000–20,000", "> 20,000", "Don't know"]}, {"id": "p.ext", "type": "single", "text": "Approximate number of external / third-party identities", "help": "", "where": "", "src": "Workshop", "opts": ["None", "< 100", "100–1,000", "> 1,000", "Don't know"]}, {"id": "p.lic", "type": "multi", "text": "Which licenses are available today? (select all that apply)", "help": "Many identity controls depend on licensing, so this tells us which recommendations are realistic.", "where": "Microsoft 365 admin center › Billing › Your products", "src": "Identity", "opts": ["Microsoft 365 E3", "Microsoft 365 E5", "Microsoft Entra ID P1", "Microsoft Entra ID P2", "Microsoft Entra ID Governance", "Microsoft Entra Suite", "Microsoft Intune", "Microsoft Defender XDR / Defender for Identity", "Don't know"]}]}, {"id": "goals", "title": "Goals and priorities", "who": "Security lead and business sponsor", "mins": 10, "need": "Recent incidents, audit findings, deadlines", "intro": "These come from the workshop scope. Please confirm or re-order them for us.", "src": "Workshop", "qs": [{"id": "g.outcome", "type": "text", "text": "What is the main security outcome you want from limiting personal-device access?", "help": "This becomes the success measure for the roadmap.", "where": "", "src": "Workshop", "ph": "e.g. Stop downloads of customer data to unmanaged laptops while keeping web access for field staff"}, {"id": "g.p1", "type": "single", "text": "Priority: restrict Microsoft 365 access from personal devices", "help": "", "where": "", "src": "Workshop", "opts": ["Critical", "High", "Medium", "Low"]}, {"id": "g.p2", "type": "single", "text": "Priority: keep access working for approved third parties", "help": "", "where": "", "src": "Workshop", "opts": ["Critical", "High", "Medium", "Low"]}, {"id": "g.p3", "type": "single", "text": "Priority: strengthen authentication (MFA)", "help": "", "where": "", "src": "Workshop", "opts": ["Critical", "High", "Medium", "Low"]}, {"id": "g.p4", "type": "single", "text": "Priority: find wider identity security gaps", "help": "", "where": "", "src": "Workshop", "opts": ["Critical", "High", "Medium", "Low"]}, {"id": "g.drivers", "type": "text", "text": "Which security gaps, incidents, audit findings or advisories are driving these changes?", "help": "Please describe at a high level. Don't include sensitive incident details or indicators.", "where": "", "src": "Workshop"}, {"id": "g.deadline", "type": "short", "text": "Are there deadlines (audit, contract, regulatory) we should plan around?", "help": "", "where": "", "src": "Workshop", "ph": "e.g. Q2 2027 audit"}]}, {"id": "ca", "title": "Conditional Access and device access", "who": "Entra / identity administrator", "mins": 15, "need": "Access to the Entra admin center (read-only is enough)", "intro": "How access decisions are made today. If you can, export the Conditional Access policy list. It saves a lot of time in the workshop.", "src": "Workshop", "qs": [{"id": "ca.count", "type": "single", "text": "How many Conditional Access policies exist today?", "help": "", "where": "Entra admin center › Entra ID › Conditional Access › Policies", "src": "Identity", "opts": ["None", "1–10", "11–30", "More than 30", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant"}, {"id": "ca.state", "type": "single", "text": "How are most of them enforced?", "help": "Report-only mode lets you see the impact of a policy before you turn it on.", "where": "", "src": "Workshop", "opts": ["Mostly On", "Mix of On and Report-only", "Mostly Report-only", "Security defaults only (no CA)", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only"}, {"id": "ca.export", "type": "single", "text": "Can you share an export or screenshot list of the policies (names, assignments, state)?", "help": "", "where": "", "src": "Workshop", "opts": ["Yes – attached / will send", "Yes, after approval", "No", "Don't know"]}, {"id": "ca.mdm", "type": "single", "text": "How are corporate devices managed?", "help": "", "where": "Intune admin center › Devices", "src": "Workshop", "opts": ["Microsoft Intune", "Another MDM", "Combination of Intune and another tool", "Not centrally managed", "Don't know"]}, {"id": "ca.compliance", "type": "single", "text": "Are device compliance policies defined for each platform you support?", "help": "", "where": "", "src": "Workshop", "opts": ["Windows, macOS, iOS and Android", "Some platforms", "None", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-device-compliance", "showIf": {"q": "ca.mdm", "not": ["Not centrally managed"]}}, {"id": "ca.reqdev", "type": "single", "text": "Is a compliant or hybrid-joined device required to reach Microsoft 365 today?", "help": "Note: hybrid joined and compliant are different signals.", "where": "", "src": "Workshop", "opts": ["Yes, for all users and apps", "Yes, for some users or apps", "No", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-all-users-device-compliance"}, {"id": "ca.clients", "type": "single", "text": "Are browser, desktop app and mobile app access governed the same way?", "help": "", "where": "", "src": "Workshop", "opts": ["Yes", "Partially", "No", "Don't know"]}, {"id": "ca.byod", "type": "single", "text": "What is your current policy on personal devices (BYOD)?", "help": "", "where": "", "src": "Workshop", "opts": ["Not allowed", "Allowed with restrictions", "Allowed without restrictions", "No formal policy", "Don't know"]}, {"id": "ca.excl", "type": "text", "text": "Which users, groups or apps are currently excluded from Conditional Access, and why?", "help": "Exclusions are often where access gaps hide.", "where": "", "src": "Identity"}, {"id": "ca.whatif", "type": "single", "text": "Do you test policy changes with What If and the sign-in logs before turning them on?", "help": "", "where": "", "src": "Workshop", "opts": ["Always", "Sometimes", "Never", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/what-if-tool"}]}, {"id": "data", "title": "Unmanaged devices and data", "who": "SharePoint / Microsoft 365 administrator", "mins": 8, "need": "SharePoint admin center access", "intro": "What a user on a personal laptop can do with company data.", "src": "Workshop", "qs": [{"id": "d.spo", "type": "single", "text": "What is the SharePoint/OneDrive setting for unmanaged devices?", "help": "", "where": "SharePoint admin center › Policies › Access control › Unmanaged devices", "src": "Workshop", "opts": ["Allow full access", "Allow limited, web-only access", "Block access", "Don't know"], "ref": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices"}, {"id": "d.actions", "type": "multi", "text": "On a personal device, which of these can a user do today? (select all that apply)", "help": "", "where": "", "src": "Workshop", "opts": ["Download files", "Print", "Sync with the OneDrive client", "Use Office desktop apps", "Use Teams / Outlook mobile apps", "Don't know"], "ref": "https://learn.microsoft.com/en-us/sharepoint/control-access-from-unmanaged-devices"}, {"id": "d.labels", "type": "single", "text": "Are sensitivity labels applied to documents and email?", "help": "", "where": "", "src": "WAF SE:03", "opts": ["Yes, broadly, with automatic labeling", "Yes, manually by users", "Pilot only", "No", "Don't know"]}, {"id": "d.dlp", "type": "single", "text": "Are data loss prevention (DLP) policies in place for Microsoft 365?", "help": "", "where": "", "src": "Maturity L5", "opts": ["Yes", "Partially", "No", "Don't know"]}, {"id": "d.crown", "type": "text", "text": "What data would be most damaging if it left on an unmanaged device?", "help": "", "where": "", "src": "Workshop", "ph": "e.g. customer PII, financial reports"}]}, {"id": "ext", "title": "Third-party and external access", "who": "Identity administrator + vendor / partner manager", "mins": 10, "need": "List of key partners and how they connect", "intro": "How approved partners get in, and how exceptions are controlled.", "src": "Workshop", "qs": [{"id": "x.model", "type": "multi", "text": "How are external people represented in your tenant? (select all that apply)", "help": "", "where": "", "src": "Workshop", "opts": ["B2B guest accounts", "Internal member accounts created for them", "Cross-tenant / multitenant organization", "Shared accounts", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-guests-mfa-strength"}, {"id": "x.partners", "type": "text", "text": "Which partners need Microsoft 365 access from devices you don't manage, and for what?", "help": "", "where": "", "src": "Workshop", "ph": "Partner – business purpose – apps/sites"}, {"id": "x.trust", "type": "single", "text": "Do you trust MFA or device claims from partners' home tenants (cross-tenant access settings)?", "help": "", "where": "Entra ID › External Identities › Cross-tenant access settings", "src": "Workshop", "opts": ["Yes, MFA and device claims", "MFA only", "No – partners do MFA in our tenant", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-guests-mfa-strength"}, {"id": "x.mfa", "type": "single", "text": "Is MFA required for all external users?", "help": "", "where": "", "src": "Workshop", "opts": ["Yes", "Partially", "No", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-guests-mfa-strength"}, {"id": "x.sponsor", "type": "single", "text": "Does every external account have a named sponsor and an expiry or review date?", "help": "", "where": "", "src": "Identity", "opts": ["Yes", "Partially", "No", "Don't know"]}, {"id": "x.reviews", "type": "single", "text": "Do you run recurring access reviews for guests?", "help": "", "where": "", "src": "Identity", "opts": ["Yes, automated", "Manual reviews", "No", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"}, {"id": "x.approve", "type": "short", "text": "Who approves exceptions for third-party access today?", "help": "", "where": "", "src": "Workshop", "ph": "Role or team"}]}, {"id": "auth", "title": "Authentication and MFA", "who": "Identity administrator", "mins": 12, "need": "Authentication methods policy; MFA registration report", "intro": "Which sign-in methods are allowed and how strong they are.", "src": "Workshop", "qs": [{"id": "a.methods", "type": "multi", "text": "Which authentication methods are enabled? (select all that apply)", "help": "", "where": "Entra ID › Authentication methods › Policies", "src": "Workshop", "opts": ["Microsoft Authenticator push", "Passkeys (FIDO2) / security keys", "Windows Hello for Business", "Certificate-based authentication", "SMS / voice", "OATH tokens", "Email one-time passcode", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa"}, {"id": "a.emp", "type": "single", "text": "Share of employees registered for and required to use MFA", "help": "", "where": "", "src": "Workshop", "opts": ["100%", "75–99%", "50–74%", "< 50%", "Don't know"]}, {"id": "a.how", "type": "single", "text": "How is MFA enforced?", "help": "", "where": "", "src": "Workshop", "opts": ["Conditional Access policies", "Security defaults", "Per-user MFA", "Mixture", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-grant"}, {"id": "a.strength", "type": "single", "text": "Do you use authentication strengths in Conditional Access?", "help": "", "where": "", "src": "Workshop", "opts": ["Yes, including phishing-resistant for sensitive access", "Yes, basic", "No", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa"}, {"id": "a.legacy", "type": "single", "text": "Is legacy authentication (basic auth) blocked?", "help": "", "where": "Entra ID › Monitoring & health › Sign-in logs (filter Client app)", "src": "Workshop", "opts": ["Blocked for everyone", "Blocked with exceptions", "Not blocked", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication"}, {"id": "a.risk", "type": "single", "text": "Are sign-in risk or user risk policies (Microsoft Entra ID Protection) in use?", "help": "", "where": "", "src": "Identity", "opts": ["Yes, enforced", "Report-only", "No", "Don't know"]}, {"id": "a.sspr", "type": "single", "text": "Is self-service password reset enabled with strong verification?", "help": "", "where": "", "src": "Identity", "opts": ["Yes", "Partially", "No", "Don't know"]}, {"id": "a.pain", "type": "text", "text": "Where do users struggle with sign-in today?", "help": "Helps us pick a rollout that people will accept.", "where": "", "src": "Workshop"}]}, {"id": "priv", "title": "Privileged access", "who": "Global / Privileged Role administrator", "mins": 10, "need": "List of admin role assignments", "intro": "Admin accounts are the most valuable target. This section checks how they are protected.", "src": "Identity", "qs": [{"id": "pa.ga", "type": "single", "text": "How many accounts hold the Global Administrator role permanently?", "help": "", "where": "Entra ID › Roles & admins › Global Administrator", "src": "Identity", "opts": ["1", "2–4", "5–10", "More than 10", "Don't know"]}, {"id": "pa.pim", "type": "single", "text": "Is Privileged Identity Management (just-in-time activation) in use?", "help": "", "where": "", "src": "Maturity L2", "opts": ["Yes, for Entra and Azure roles", "Entra roles only", "No", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure"}, {"id": "pa.sep", "type": "single", "text": "Do administrators use separate, cloud-only admin accounts?", "help": "", "where": "", "src": "Identity", "opts": ["Yes", "Partially", "No", "Don't know"]}, {"id": "pa.prmfa", "type": "single", "text": "Is phishing-resistant MFA required for administrators?", "help": "", "where": "", "src": "Workshop", "opts": ["Yes", "Partially", "No", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-admin-phish-resistant-mfa"}, {"id": "pa.bg", "type": "single", "text": "Do you have at least two cloud-only emergency access (break-glass) accounts?", "help": "", "where": "", "src": "Workshop", "opts": ["Yes", "Partially", "No", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"}, {"id": "pa.bgcfg", "type": "multi", "text": "For emergency access accounts, which are in place? (select all that apply)", "help": "", "where": "", "src": "Workshop", "opts": ["Excluded from blocking Conditional Access policies", "Phishing-resistant method (FIDO2 / CBA)", "Alert on every sign-in", "Sign-in tested at least every 90 days", "Credentials stored securely in separate locations"], "ref": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access", "showIf": {"q": "pa.bg", "in": ["Yes", "Partially"]}}, {"id": "pa.reviews", "type": "single", "text": "Are admin role assignments reviewed on a schedule?", "help": "", "where": "", "src": "Identity", "opts": ["Yes, with access reviews", "Manually", "No", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview"}, {"id": "pa.paw", "type": "single", "text": "Do admins use dedicated or secured workstations for privileged tasks?", "help": "", "where": "", "src": "Identity", "opts": ["Yes", "Partially", "No", "Don't know"]}]}, {"id": "life", "title": "Identity lifecycle and governance", "who": "Identity / HR systems owner", "mins": 8, "need": "Description of joiner-mover-leaver process", "intro": "How identities are created, changed and removed.", "src": "Identity", "qs": [{"id": "l.source", "type": "single", "text": "Where do employee identities come from?", "help": "", "where": "", "src": "Identity", "opts": ["On-premises AD synced with Entra Connect Sync", "On-premises AD synced with Entra Cloud Sync", "Cloud-only", "HR-driven provisioning", "Mixture", "Don't know"]}, {"id": "l.jml", "type": "single", "text": "Are joiner, mover and leaver changes automated?", "help": "", "where": "", "src": "Identity", "opts": ["Fully automated", "Partly automated", "Manual", "Don't know"]}, {"id": "l.leaver", "type": "single", "text": "How quickly is access removed when someone leaves?", "help": "", "where": "", "src": "Identity", "opts": ["Same day", "Within a week", "Longer", "Don't know"]}, {"id": "l.stale", "type": "single", "text": "Do you regularly find and disable inactive accounts?", "help": "", "where": "", "src": "Maturity L2", "opts": ["Yes", "Partially", "No", "Don't know"]}, {"id": "l.sso", "type": "single", "text": "Roughly what share of business apps use Microsoft Entra single sign-on?", "help": "", "where": "", "src": "Identity", "opts": ["Most (> 75%)", "Some (25–75%)", "Few (< 25%)", "Don't know"]}, {"id": "l.consent", "type": "single", "text": "Can users consent to third-party apps on their own?", "help": "", "where": "Entra ID › Enterprise apps › Consent and permissions", "src": "Identity", "opts": ["No – admin approval required", "Only low-risk / verified publishers", "Yes", "Don't know"]}]}, {"id": "wl", "title": "Workload identities and secrets", "who": "Cloud / application platform owner", "mins": 8, "need": "Inventory of service accounts and app registrations", "intro": "Non-human identities: apps, scripts, automation and integrations.", "src": "WAF", "qs": [{"id": "w.mi", "type": "single", "text": "Do apps and automation use managed identities instead of stored credentials where they can?", "help": "", "where": "", "src": "Maturity L1", "opts": ["Mostly", "Sometimes", "Rarely", "Don't know"]}, {"id": "w.svc", "type": "single", "text": "Are service accounts used in scripts or integrations with user-style passwords?", "help": "", "where": "", "src": "WAF SE:05", "opts": ["No", "A few", "Many", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/policy-block-legacy-authentication"}, {"id": "w.secrets", "type": "single", "text": "Where are application secrets, keys and certificates stored?", "help": "", "where": "", "src": "WAF SE:09", "opts": ["Azure Key Vault or equivalent vault", "Mix of vault and config files", "Config files / code", "Don't know"]}, {"id": "w.rotate", "type": "single", "text": "Are secrets and certificates rotated on a schedule, with an emergency process?", "help": "", "where": "", "src": "WAF SE:09", "opts": ["Yes", "Partially", "No", "Don't know"]}, {"id": "w.owners", "type": "single", "text": "Does every app registration / service principal have a named owner?", "help": "", "where": "", "src": "Identity", "opts": ["Yes", "Partially", "No", "Don't know"]}]}, {"id": "mon", "title": "Monitoring and incident response", "who": "Security operations", "mins": 8, "need": "SIEM / logging setup; incident response plan", "intro": "Seeing identity attacks and responding to them.", "src": "WAF", "qs": [{"id": "m.logs", "type": "single", "text": "Are Entra sign-in and audit logs sent to a log platform or SIEM?", "help": "", "where": "", "src": "WAF SE:10", "opts": ["Microsoft Sentinel", "Log Analytics only", "Another SIEM", "Not exported", "Don't know"]}, {"id": "m.alerts", "type": "multi", "text": "Which identity events raise alerts today? (select all that apply)", "help": "", "where": "", "src": "WAF SE:10", "opts": ["Emergency access account sign-in", "Privileged role assignment changes", "Risky sign-ins / users", "Conditional Access policy changes", "Mass downloads", "Don't know"], "ref": "https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access"}, {"id": "m.score", "type": "single", "text": "Does someone review Microsoft Secure Score or identity recommendations regularly?", "help": "", "where": "", "src": "Identity", "opts": ["Monthly or more", "Occasionally", "No", "Don't know"]}, {"id": "m.ir", "type": "single", "text": "Is there a documented playbook for a compromised account or admin?", "help": "", "where": "", "src": "WAF SE:12", "opts": ["Yes, tested", "Yes, not tested", "No", "Don't know"]}, {"id": "m.owner", "type": "short", "text": "Who owns identity incident response (team or role)?", "help": "", "where": "", "src": "WAF SE:12"}]}, {"id": "waf", "title": "Well-Architected security review", "who": "Cloud architect + security lead", "mins": 15, "need": "Knowledge of your Azure and Microsoft 365 security practices", "intro": "The 12 recommendations from the Azure Well-Architected Framework security checklist. Rate how well each one describes your environment today.", "src": "WAF", "qs": [{"id": "waf.SE01", "type": "scale", "text": "SE:01 · Security baseline", "help": "A security baseline aligned to compliance requirements, industry standards and platform recommendations, measured regularly.", "where": "", "src": "WAF SE:01", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE02", "type": "scale", "text": "SE:02 · Secure development lifecycle", "help": "Secure development practices built into the software development lifecycle.", "where": "", "src": "WAF SE:02", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE03", "type": "scale", "text": "SE:03 · Data classification", "help": "Sensitivity labels applied consistently to data and systems, and used to set priorities.", "where": "", "src": "WAF SE:03", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE04", "type": "scale", "text": "SE:04 · Segmentation", "help": "Deliberate segmentation across networks, roles, workload identities and resource organization.", "where": "", "src": "WAF SE:04", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE05", "type": "scale", "text": "SE:05 · Identity and access management", "help": "Strict, conditional and auditable access for users, team members and system components, limited to what is needed.", "where": "", "src": "WAF SE:05", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE06", "type": "scale", "text": "SE:06 · Network controls", "help": "Ingress and egress traffic isolated, filtered and controlled at every network boundary.", "where": "", "src": "WAF SE:06", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE07", "type": "scale", "text": "SE:07 · Encryption", "help": "Modern encryption for data at rest and in transit, scoped to data classification.", "where": "", "src": "WAF SE:07", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE08", "type": "scale", "text": "SE:08 · Hardening", "help": "Unneeded attack surface removed and configurations tightened.", "where": "", "src": "WAF SE:08", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE09", "type": "scale", "text": "SE:09 · Application secrets", "help": "Secrets stored securely, access restricted and audited, with regular and emergency rotation.", "where": "", "src": "WAF SE:09", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE10", "type": "scale", "text": "SE:10 · Monitoring and threat detection", "help": "Modern threat detection integrated with the platform, feeding alerts into security operations.", "where": "", "src": "WAF SE:10", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE11", "type": "scale", "text": "SE:11 · Security testing", "help": "Testing that prevents issues, validates protections and exercises threat detection.", "where": "", "src": "WAF SE:11", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}, {"id": "waf.SE12", "type": "scale", "text": "SE:12 · Incident response", "help": "Tested incident response procedures with a named owner for each procedure.", "where": "", "src": "WAF SE:12", "opts": ["Not started", "Planned", "Partially in place", "In place", "In place and measured", "Not applicable", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/checklist"}]}, {"id": "mm", "title": "Security maturity self-assessment", "who": "Security lead", "mins": 10, "need": "Overview of your security program", "intro": "Based on the five levels of the Well-Architected security maturity model. Tick what is genuinely in place, and we work out an indicative level from that.", "src": "Maturity", "qs": [{"id": "mm.L1", "type": "multi", "text": "Level 1 · Core security: which of these are in place?", "help": "", "where": "", "src": "Maturity L1", "opts": ["Security built into development (code reviews, automated scans)", "Identity managed by an identity provider such as Microsoft Entra", "Access patterns of key identities observed; just-in-time for sensitive human access", "Data encrypted at rest", "Data encrypted in transit (TLS 1.2 or later)", "Application secrets protected in a vault"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/maturity-model"}, {"id": "mm.L2", "type": "multi", "text": "Level 2 · Threat prevention: which of these are in place?", "help": "", "where": "", "src": "Maturity L2", "opts": ["All changes deployed through standard pipelines", "Maintenance and patching plan, including emergency fixes", "Data classified by sensitivity", "Role-based access and Conditional Access applied with least privilege", "Network ingress secured (firewall / WAF)", "Attack surface hardened; unused components and accounts removed"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/maturity-model"}, {"id": "mm.L3", "type": "multi", "text": "Level 3 · Risk assessment: which of these are in place?", "help": "", "where": "", "src": "Maturity L3", "opts": ["Threat modeling in the development lifecycle", "Network traffic flows classified", "Advanced encryption where required (for example, customer-managed keys)", "System auditing of changes and configuration", "Incident response plan with named owners"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/maturity-model"}, {"id": "mm.L4", "type": "multi", "text": "Level 4 · System hardening: which of these are in place?", "help": "", "where": "", "src": "Maturity L4", "opts": ["Security baseline reviewed and refined continuously", "Monitoring tuned using production data", "Microsegmentation and private networking at the edge", "Identity and access configurations regularly audited, including managed identities", "Incident response plan refined from real incidents"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/maturity-model"}, {"id": "mm.L5", "type": "multi", "text": "Level 5 · Advanced defense: which of these are in place?", "help": "", "where": "", "src": "Maturity L5", "opts": ["Specialized protection evaluated (DDoS, automated DLP, confidential computing)", "SIEM and SOAR in use (for example, Microsoft Sentinel)", "Advanced testing such as penetration tests or attack simulations"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/maturity-model"}, {"id": "mm.self", "type": "single", "text": "Overall, which level best describes you today?", "help": "", "where": "", "src": "Maturity", "opts": ["Level 1 · Core security", "Level 2 · Threat prevention", "Level 3 · Risk assessment", "Level 4 · System hardening", "Level 5 · Advanced defense", "Below Level 1", "Don't know"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/maturity-model"}, {"id": "mm.target", "type": "single", "text": "Which level are you aiming for in the next 12 months?", "help": "", "where": "", "src": "Maturity", "opts": ["Level 1 · Core security", "Level 2 · Threat prevention", "Level 3 · Risk assessment", "Level 4 · System hardening", "Level 5 · Advanced defense"], "ref": "https://learn.microsoft.com/en-us/azure/well-architected/security/maturity-model"}]}]</script>
-<script>(()=>{'use strict';
-const BANK=JSON.parse(document.getElementById('bank').textContent);
-const KEY='msft-identity-assessment-v1',OLDKEY='msft-'+'reli'+'ance-identity-assessment-v1',RECIPIENT='Chad.Hage@microsoft.com',APP='Microsoft Identity & Security Assessment';
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const el=(t,a={},...k)=>{const e=document.createElement(t);for(const[x,v]of Object.entries(a)){if(x==='class')e.className=v;else if(x==='text')e.textContent=v;else if(x.startsWith('on'))e.addEventListener(x.slice(2),v);else e.setAttribute(x,v);}k.flat().forEach(c=>c!=null&&e.append(c.nodeType?c:document.createTextNode(c)));return e;};
-const now=()=>new Date().toISOString(),fmt=t=>t?new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'}):'';
-const QIDX={};BANK.forEach(s=>s.qs.forEach(q=>QIDX[q.id]={q,s}));
-const fresh=()=>({schema:1,id:'a'+Math.random().toString(36).slice(2,10)+Date.now().toString(36),created:now(),me:{name:'',email:'',org:'',unit:''},introSeen:false,answers:{},owners:{},shares:[],imports:[],lastShareAt:null,theme:'light',themeSet:false});
-let st;try{const o=localStorage.getItem(OLDKEY);if(o&&!localStorage.getItem(KEY)){localStorage.setItem(KEY,o);}if(o)localStorage.removeItem(OLDKEY);st=JSON.parse(localStorage.getItem(KEY))||fresh();}catch(e){st=fresh();}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st));$('#dot').title='Saved in this browser';}catch(e){$('#dot').style.background='var(--flag)';$('#dot').title='Browser storage blocked – use Save file';}}
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2400);}
-if(!st.themeSet)st.theme='light';document.documentElement.classList.toggle('light',st.theme==='light');
-const A=id=>st.answers[id]||{};
-const hasVal=a=>a&&((Array.isArray(a.v)&&a.v.length)||(typeof a.v==='string'&&a.v.trim())||a.flag||a.na);
-function visible(q){if(!q.showIf)return true;const v=A(q.showIf.q).v;if(v==null||v==='')return false;if(q.showIf.in)return q.showIf.in.includes(v);if(q.showIf.not)return!q.showIf.not.includes(v);return true;}
-const flat=()=>BANK.flatMap(s=>s.qs.filter(visible).map(q=>({s,q})));
-function secStats(s){const qs=s.qs.filter(visible),d=qs.filter(q=>hasVal(A(q.id))).length;return{t:qs.length,d,p:qs.length?Math.round(100*d/qs.length):0};}
-function total(){const f=flat(),d=f.filter(x=>hasVal(A(x.q.id))).length;return{t:f.length,d,p:f.length?Math.round(100*d/f.length):0};}
-function setAns(id,patch){st.answers[id]=Object.assign({},A(id),patch,{by:st.me.name||'Unnamed',at:now()});save();$('#prog').style.width=total().p+'%';}
-const main=$('#main');
-function view(nodes){main.replaceChildren(...nodes);main.classList.remove('fade');void main.offsetWidth;main.classList.add('fade');window.scrollTo({top:0});$('#prog').style.width=total().p+'%';}
-// START
-const EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const ready=()=>!!(st.me.name&&st.me.name.trim()&&EMAIL.test(st.me.email||'')&&st.me.org&&st.me.org.trim());
-function start(){location.hash='';if(!st.introSeen)return intro();if(!ready())return details();
- const t=total(),back=Object.keys(st.answers).length>0;
- view([el('div',{class:'eyebrow',text:st.me.org?'Microsoft × '+st.me.org:'Microsoft'}),
-  el('h1',{},back?'Welcome back, ':'Ready, ',el('span',{class:'gt',text:st.me.name.trim().split(' ')[0]})),
-  el('p',{class:'sub',text:back?`You're ${t.p}% done. Pick up where you left off.`:'Your details are saved. Let\u2019s begin.'}),
-  el('div',{class:'row'},el('button',{class:'btn pri',type:'button',onclick:resume},back?'Continue':'Start'),
-   el('button',{class:'link',type:'button',onclick:details},'Edit details'),
-   el('button',{class:'link',type:'button',onclick:intro},'How it works'))]);}
-function intro(){location.hash='';
- const pts=[['\u23F1','About 45 minutes','Stop anytime. Progress saves in this browser.'],
-  ['\u2192','One question at a time','Skip or mark \u201CNot sure\u201D. Both are fine. Open Sections in the top bar to go straight to a topic.'],
-  ['\u21AA','Share as you go','Send updates whenever you like. Colleagues can add theirs.'],
-  ['\u26A0','No secrets','Never enter passwords, keys or personal data.']];
- const ok=el('button',{class:'btn pri',type:'button',onclick:()=>{st.introSeen=true;save();ready()?start():details();}},'Got it');
- view([el('div',{class:'eyebrow',text:'Microsoft'}),
-  el('h1',{},'Before you ',el('span',{class:'gt',text:'start'})),
-  el('ul',{class:'how'},pts.map(([i,h,t])=>el('li',{},el('span',{class:'ic','aria-hidden':'true',text:i}),el('div',{},el('b',{text:h}),el('span',{text:t}))))),
-  el('div',{class:'row'},ok,el('button',{class:'link',type:'button',onclick:()=>$('#fileIn').click()},'Open a saved file'))]);
- setTimeout(()=>ok.focus(),50);}
-function details(){location.hash='';
- const f=[['name','Full name','text','name',true],['email','Work email','email','email',true],['org','Organization','text','organization',true],['unit','Business unit','text','off',false]];
- const ins={};
- const rows=f.map(([k,l,ty,ac,req])=>{const i=el('input',{type:ty,id:'me-'+k,autocomplete:ac,value:st.me[k]||''});ins[k]=i;
-  i.addEventListener('input',()=>{i.classList.remove('bad');});
-  return el('label',{class:'fld',for:'me-'+k},el('span',{},l,req?null:el('small',{text:' optional'})),i);});
- const go=el('button',{class:'btn pri',type:'button',onclick:()=>{
-  const v={};f.forEach(([k])=>v[k]=ins[k].value.trim());
-  const bad=f.filter(([k,,,,req])=>req&&!v[k]).map(([k])=>k);if(v.email&&!EMAIL.test(v.email))bad.push('email');
-  f.forEach(([k])=>ins[k].classList.toggle('bad',bad.includes(k)));
-  if(bad.length){ins[bad[0]].focus();toast(bad[0]==='email'&&v.email?'Check the email address':'Fill in the highlighted fields');return;}
-  Object.assign(st.me,v);save();resume();}},Object.keys(st.answers).length?'Continue':'Start assessment');
- Object.values(ins).forEach(i=>i.addEventListener('keydown',e=>{if(e.key==='Enter')go.click();}));
- view([el('div',{class:'eyebrow',text:'Step 1 of 2'}),el('h1',{},'About ',el('span',{class:'gt',text:'you'})),
-  el('div',{class:'form'},rows),el('div',{class:'row',style:'margin-top:28px'},go,el('button',{class:'link',type:'button',onclick:intro},'Back'))]);
- setTimeout(()=>ins[f.find(([k])=>!ins[k].value)?.[0]||'name'].focus(),50);}
-function resume(){const f=flat(),n=f.find(x=>!hasVal(A(x.q.id)));n?ask(n.q.id):review();}
-// QUESTION
-function ask(id){const f=flat();let i=f.findIndex(x=>x.q.id===id);if(i<0)i=0;const {s,q}=f[i];location.hash=q.id;
- const si=BANK.indexOf(s),inSec=s.qs.filter(visible),qn=inSec.indexOf(q)+1,a=A(q.id);
- const next=()=>{const g=flat(),j=g.findIndex(x=>x.q.id===q.id);j<g.length-1?ask(g[j+1].q.id):review();};
- const prev=()=>{const g=flat(),j=g.findIndex(x=>x.q.id===q.id);j>0?ask(g[j-1].q.id):start();};
- const head=[el('div',{class:'eyebrow',text:`${s.title} · ${qn} of ${inSec.length}`}),el('h2',{class:'qh',text:q.text})];
- let body,cont;
- if(q.opts){const multi=q.type==='multi';let sel=multi?[...(a.v||[])]:a.v;
-  body=el('div',{class:'opts',role:multi?'group':'radiogroup'},q.opts.map((o,k)=>{const b=el('button',{type:'button',class:'opt','aria-pressed':String(multi?sel.includes(o):sel===o)},el('kbd',{text:k<9?String(k+1):'·'}),o);
-   b.addEventListener('click',()=>{if(multi){sel=sel.includes(o)?sel.filter(x=>x!==o):[...sel,o];b.setAttribute('aria-pressed',String(sel.includes(o)));setAns(q.id,{v:sel,flag:false});cont.disabled=!sel.length;}
-    else{sel=o;$$('.opt').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');setAns(q.id,{v:o,flag:false});setTimeout(next,260);}});return b;}));
-  cont=el('button',{class:'btn pri',type:'button',onclick:next},'Continue');if(multi)cont.disabled=!sel.length;else cont.classList.add('hidden');}
- else{body=q.type==='text'?el('textarea',{placeholder:q.ph||'','aria-label':q.text}):el('input',{type:'text',placeholder:q.ph||'','aria-label':q.text});body.value=a.v||'';
-  let h;body.addEventListener('input',()=>{clearTimeout(h);h=setTimeout(()=>setAns(q.id,{v:body.value}),300);cont.disabled=!body.value.trim();});
-  cont=el('button',{class:'btn pri',type:'button',onclick:()=>{setAns(q.id,{v:body.value});next();}},'Continue');cont.disabled=!(a.v||'').trim();setTimeout(()=>body.focus(),50);}
- // detail panel
- const more=el('div',{class:'more'});
- if(q.help)more.append(el('p',{text:q.help}));if(q.where)more.append(el('p',{class:'where',text:q.where}));
- if(q.ref)more.append(el('p',{},el('a',{href:q.ref,target:'_blank',rel:'noopener',text:'Microsoft Learn ↗'})));
- const nt=el('textarea',{placeholder:'Add a note (optional)','aria-label':'Note'});nt.value=a.note||'';let h2;nt.addEventListener('input',()=>{clearTimeout(h2);h2=setTimeout(()=>setAns(q.id,{note:nt.value}),300);});more.append(nt);
- const info=el('button',{class:'link',type:'button',onclick:()=>more.classList.toggle('show')},q.help||q.where?'Help & notes':'Add note');
- const unsure=el('button',{class:'link'+(a.flag?' flagged':''),type:'button',onclick:()=>{setAns(q.id,{flag:true});toast('Flagged for the workshop');next();}},a.flag?'⚑ Flagged':'Not sure');
- view([...head,body,el('div',{class:'qfoot'},el('button',{class:'link',type:'button',onclick:prev},'← Back'),unsure,info,el('span',{class:'sp'}),el('button',{class:'link',type:'button',onclick:next},'Skip'),cont),more]);
- document.onkeydown=e=>{if(/INPUT|TEXTAREA/.test(document.activeElement.tagName)||$('.modal.show,.drawer.show'))return;const n=parseInt(e.key,10);const bs=$$('.opt');if(n&&bs[n-1]){bs[n-1].click();}else if(e.key==='Enter'&&!cont.disabled&&!cont.classList.contains('hidden'))cont.click();else if(e.key==='ArrowLeft')prev();};}
-// SECTIONS DRAWER
-function drawer(){const p=$('#secList');p.replaceChildren(...BANK.map(s=>{const x=secStats(s);const r=el('span',{class:'ring'+(x.p===100?' done':'')});r.style.setProperty('--p',x.p);
-  return el('button',{class:'sec',type:'button',onclick:()=>{closeDrawer();const n=s.qs.filter(visible).find(q=>!hasVal(A(q.id)))||s.qs[0];ask(n.id);}},r,el('span',{class:'t'},el('div',{text:s.title}),el('small',{text:`${s.who} · ${s.mins} min`})));}),
-  el('button',{class:'sec',type:'button',onclick:()=>{closeDrawer();review();}},el('span',{class:'ring done'}),el('span',{class:'t'},el('div',{text:'Review & share'}))));
- $('#drawer').classList.add('show');}
-function closeDrawer(){$('#drawer').classList.remove('show');}
-// REVIEW
-const SC=['Not started','Planned','Partially in place','In place','In place and measured'];
-function maturity(){const s=BANK.find(s=>s.id==='mm');let lvl=0;const per=[];for(let n=1;n<=5;n++){const q=s.qs.find(q=>q.id==='mm.L'+n),got=(A(q.id).v||[]).length;per.push({n,got,tot:q.opts.length});if(lvl===n-1&&got/q.opts.length>=.8)lvl=n;}return{lvl,per,any:per.some(p=>p.got)};}
-function review(){location.hash='review';document.onkeydown=null;const t=total(),fl=flat().filter(x=>A(x.q.id).flag),ch=changed().length,mt=maturity();
- const res=el('details',{},el('summary',{text:'Your results'}),
-  el('p',{class:'fine',style:'margin-top:16px',text:'Well-Architected security checklist'}),
-  el('div',{class:'heat'},BANK.find(s=>s.id==='waf').qs.map(q=>{const i=SC.indexOf(A(q.id).v);return el('div',{class:'cell'+(i>=0?' c'+i:''),title:q.text+' — '+(A(q.id).v||'Not answered'),text:q.text.split(' · ')[0]});})),
-  el('p',{class:'fine',style:'margin-top:22px',text:'Security maturity'+(mt.any?` · indicative Level ${mt.lvl||'<1'}`:'')}),
-  mt.per.map(p=>el('div',{class:'lvl'},el('span',{text:'Level '+p.n}),el('div',{class:'bar'},el('i',{style:`width:${Math.round(100*p.got/p.tot)}%`})),el('span',{text:p.got+'/'+p.tot}))),
-  fl.length?[el('p',{class:'fine',style:'margin-top:22px',text:'Flagged for the workshop'}),el('div',{},fl.map(x=>el('div',{},el('button',{class:'link',type:'button',onclick:()=>ask(x.q.id),style:'text-align:start'},x.q.text))))]:null);
- const more=el('details',{class:'noprint'},el('summary',{text:'More options'}),el('div',{class:'row',style:'margin-top:16px'},
-  el('button',{class:'btn',type:'button',onclick:exportCSV},'Export CSV'),el('button',{class:'btn',type:'button',onclick:()=>window.print()},'Print'),el('button',{class:'btn',type:'button',onclick:()=>$('#fileIn').click()},'Open file'),
-  el('button',{class:'link',type:'button',onclick:()=>{if(confirm('Remove every answer from this browser?')){st=fresh();save();start();}}},'Clear answers')),
-  st.shares.length?el('p',{class:'fine',style:'margin-top:16px',text:`Last shared ${fmt(st.lastShareAt)} · ${st.shares.filter(s=>s.n).length} update(s) sent`}):null);
- view([el('div',{class:'eyebrow',text:'Review & share'}),el('div',{class:'big gt',text:t.p+'%'}),
-  el('div',{class:'stats'},el('div',{},el('b',{text:t.d}),'answered'),el('div',{},el('b',{text:fl.length}),'flagged'),el('div',{},el('b',{text:ch}),'not yet shared')),
-  el('div',{class:'row'},el('button',{class:'btn pri',type:'button',onclick:openShare},'Share update'),el('button',{class:'btn',type:'button',onclick:saveFile},'Save file'),t.p<100?el('button',{class:'link',type:'button',onclick:resume},'Keep going →'):null),res,more]);}
-// SAVE / SHARE / IMPORT
-const changed=()=>Object.entries(st.answers).filter(([,a])=>!st.lastShareAt||a.at>st.lastShareAt).map(([k])=>k);
-function pack(mode){const ids=mode==='delta'?changed():Object.keys(st.answers),ans={};ids.forEach(k=>ans[k]=st.answers[k]);return{app:APP,schema:1,assessmentId:st.id,kind:mode==='delta'?'update':'full',exportedAt:now(),exportedBy:st.me,since:mode==='delta'?st.lastShareAt:null,owners:st.owners,answers:ans};}
-function dl(name,text,type){const b=new Blob([text],{type}),u=URL.createObjectURL(b),a=el('a',{href:u,download:name});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1500);}
-const stamp=()=>new Date().toISOString().slice(0,16).replace(/[:T]/g,'-'),who=()=>(st.me.name||'contributor').replace(/[^\w]+/g,'_');
-function writeFile(mode,n){const p=pack(mode),f=mode==='delta'?`Identity_Assessment_update_${String(n).padStart(2,'0')}_${who()}_${stamp()}.json`:`Identity_Assessment_progress_${who()}_${stamp()}.json`;dl(f,JSON.stringify(p,null,1),'application/json');return{f,count:Object.keys(p.answers).length};}
-function saveFile(){writeFile('full');toast('Progress file downloaded');}
-function summary(mode){const t=total(),fl=flat().filter(x=>A(x.q.id).flag),mt=maturity();
- return`Hello Chad,\n\nUpdate on the identity & security check-in.\n\nFrom: ${st.me.name||'—'} <${st.me.email||'—'}>\nOrganization: ${st.me.org||'—'}${st.me.unit?' · '+st.me.unit:''}\nComplete: ${t.p}% (${t.d} of ${t.t})\nIn this update: ${mode==='delta'?changed().length+' new or changed answers':'all answers so far'}\nIndicative maturity: ${mt.any?'Level '+(mt.lvl||'<1'):'not answered'}\n\n${BANK.map(s=>{const x=secStats(s);return`- ${s.title}: ${x.d}/${x.t}`;}).join('\n')}\n\nFlagged for the workshop (${fl.length}):\n${fl.slice(0,12).map(x=>'- '+x.q.text).join('\n')}${fl.length>12?'\n- …and '+(fl.length-12)+' more':''}\n\nFile attached.\n`;}
-function openShare(){const ch=changed().length;$('#chCount').textContent=ch;$('#mDelta').disabled=!ch;(ch?$('#mDelta'):$('#mFull')).checked=true;$('#s1').classList.remove('hidden');$('#s2').classList.add('hidden');$('#share').classList.add('show');}
-$('#shareGo').addEventListener('click',()=>{const mode=$('#mDelta').checked?'delta':'full',txt=summary(mode),n=st.shares.filter(s=>s.n).length+1,r=writeFile(mode,n);
- st.shares.push({n,at:now(),by:st.me.name,count:r.count,mode,file:r.f});st.lastShareAt=now();save();
- $('#mail').href=`mailto:${RECIPIENT}?subject=${encodeURIComponent(`Identity check-in – update ${n} from ${st.me.name||'contributor'}`)}&body=${encodeURIComponent(txt)}`;$('#sumBox').value=txt;
- $('#s1').classList.add('hidden');$('#s2').classList.remove('hidden');});
-$('#copy').addEventListener('click',()=>{const v=$('#sumBox').value;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Copied'),()=>{$('#sumBox').classList.remove('hidden');$('#sumBox').select();document.execCommand('copy');$('#sumBox').classList.add('hidden');toast('Copied');});});
-$$('[data-close]').forEach(b=>b.addEventListener('click',()=>{$('#share').classList.remove('show');if(location.hash==='#review')review();}));
-$('#fileIn').addEventListener('change',async e=>{let taken=0,kept=0,bad=0;for(const f of e.target.files){try{const p=JSON.parse(await f.text());if(!p||!p.answers||p.schema!==1)throw 0;let t=0,k=0;
-  for(const[id,a]of Object.entries(p.answers)){if(!QIDX[id])continue;const m=st.answers[id];if(!m||(a.at||'')>(m.at||'')){st.answers[id]=a;t++;}else k++;}
-  Object.entries(p.owners||{}).forEach(([s,o])=>{if(o&&!st.owners[s])st.owners[s]=o;});if(!st.me.name&&p.exportedBy)st.me=Object.assign({},p.exportedBy);
-  st.imports.push({file:f.name,from:p.exportedBy&&p.exportedBy.name,taken:t,kept:k,at:now()});taken+=t;kept+=k;}catch(err){bad++;}}
- save();e.target.value='';toast(`${taken} answers loaded${kept?' · '+kept+' newer kept':''}${bad?' · '+bad+' file(s) not recognised':''}`);route();});
-function exportCSV(){const c=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"',rows=[['Section','Question ID','Source','Question','Answer','Not sure','Not applicable','Note','Answered by','Answered at','Learn reference']];
- BANK.forEach(s=>s.qs.forEach(q=>{const a=A(q.id);rows.push([s.title,q.id,q.src,q.text,Array.isArray(a.v)?a.v.join('; '):a.v||'',a.flag?'Yes':'',a.na?'Yes':'',a.note||'',a.by||'',a.at||'',q.ref||'']);}));
- dl(`Identity_Assessment_${stamp()}.csv`,'\ufeff'+rows.map(r=>r.map(c).join(',')).join('\r\n'),'text/csv;charset=utf-8');}
-// TOP BAR
-$('#bSec').addEventListener('click',drawer);$('#scrim').addEventListener('click',closeDrawer);$('#bShare').addEventListener('click',review);$('#home').addEventListener('click',start);
-$('#bTheme').addEventListener('click',()=>{st.theme=st.theme==='light'?'dark':'light';st.themeSet=true;document.documentElement.classList.toggle('light',st.theme==='light');save();});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDrawer();$('#share').classList.remove('show');}});
-window.addEventListener('beforeunload',save);
-function route(){const h=location.hash.slice(1);if(h==='review'&&ready())review();else if(QIDX[h]&&st.introSeen&&ready())ask(h);else start();}
-save();route();
-})();
-</script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="This assessment has moved into the Microsoft collection.">
+    <title>Identity, security &amp; compliance | Unofficial assessments</title>
+    <script src="../../../assets/theme.js"></script>
+    <style>
+      :root {
+        color-scheme: light;
+        --cp-bg: #f7f4ef;
+        --cp-bg-elevated: #fcfbf8;
+        --cp-surface: #ffffff;
+        --cp-surface-soft: #f5f5f5;
+        --cp-border: #dedede;
+        --cp-border-strong: #919191;
+        --cp-text: #242424;
+        --cp-text-muted: #5c5c5c;
+        --cp-text-soft: #6f6f6f;
+        --cp-accent: #b11f4b;
+        --cp-accent-hover: #9a1a41;
+        --cp-accent-soft: rgba(177, 31, 75, 0.08);
+        --cp-accent-fg: #ffffff;
+        --cp-success: #16a34a;
+        --cp-danger: #dc2626;
+        --cp-warning: #f59e0b;
+        --cp-link: #0078d4;
+        --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+        --cp-overlay: rgba(255, 255, 255, 0.8);
+        --cp-panel: rgba(255, 255, 255, 0.86);
+        --cp-panel-strong: rgba(255, 255, 255, 0.96);
+        --cp-sheen: rgba(255, 255, 255, 0.55);
+        --cp-highlight: rgba(177, 31, 75, 0.12);
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --cp-bg: #3d3b3a;
+        --cp-bg-elevated: #343231;
+        --cp-surface: #292929;
+        --cp-surface-soft: #2e2e2e;
+        --cp-border: #474747;
+        --cp-border-strong: #5f5f5f;
+        --cp-text: #dedede;
+        --cp-text-muted: #919191;
+        --cp-text-soft: #b0b0b0;
+        --cp-accent: #fd8ea1;
+        --cp-accent-hover: #fb7b91;
+        --cp-accent-soft: rgba(253, 142, 161, 0.14);
+        --cp-accent-fg: #1a1a1a;
+        --cp-success: #4ade80;
+        --cp-danger: #f87171;
+        --cp-warning: #fbbf24;
+        --cp-link: #4da6ff;
+        --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+        --cp-overlay: rgba(41, 41, 41, 0.88);
+        --cp-panel: rgba(41, 41, 41, 0.72);
+        --cp-panel-strong: rgba(41, 41, 41, 0.96);
+        --cp-sheen: rgba(255, 255, 255, 0.04);
+        --cp-highlight: rgba(253, 142, 161, 0.12);
+      }
+    </style>
+    <link rel="stylesheet" href="../../../assets/isc/styles.css">
+    <link rel="stylesheet" href="../../../assets/legal.css">
+    <link rel="icon" href="data:,">
+    <script defer src="../../../assets/isc/redirect.js"></script>
+  </head>
+  <body data-page="redirect" data-instrument="" data-redirect="../index.html" data-identity="../identity-access/202612-a/index.html">
+    <a class="skip-link" href="#isc-main">Skip to content</a>
+    <header class="site-header">
+      <div class="shell header-inner">
+        <a class="brand" id="isc-home" href="../../../identity-security-compliance/microsoft/index.html">
+          <span class="brand-mark" aria-hidden="true">ISC</span>
+          <span>Assessments for Microsoft</span>
+        </a>
+        <nav class="header-actions" aria-label="Assessment navigation">
+          <button type="button" class="text-button" id="isc-sections" hidden>Sections</button>
+          <button type="button" class="text-button" id="isc-review" hidden>Review</button>
+          <label for="theme" class="theme-label">Theme</label>
+          <select id="theme" disabled>
+            <option value="system">Device</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </nav>
+      </div>
+      <div class="shell profile-bar" id="isc-profile"></div>
+      <p class="shell fine" id="theme-notice" role="status" hidden></p>
+    </header>
+    <p class="shell project-disclaimer">
+      Unofficial assessments for Microsoft technologies. No Microsoft endorsement or certification is implied.
+      <a href="../../../legal.html">Notices and license</a>.
+    </p>
+    <div class="shell progress-bar">
+      <p id="isc-progress" role="status"></p>
+      <p id="isc-save-state"></p>
+    </div>
+    <p class="shell notice" id="isc-notice" role="status" hidden></p>
+    <main class="shell" id="isc-main" tabindex="-1">
+      <p>Loading assessment...</p>
+      <noscript><p>JavaScript is required for the questionnaire. Shared details and saved responses use this browser's storage.</p></noscript>
+    </main>
+    <footer class="site-footer">
+      <div class="shell footer-inner">
+        <div>
+          <p>Local responses. Deliberate sharing. No automatic environment access.</p>
+          <p class="legal-credit">&copy; 2026 Chad Hage.</p>
+        </div>
+        <nav class="footer-links" aria-label="Project links">
+          <a href="../../../index.html">All collections</a>
+          <a href="../../../legal.html">Notices</a>
+          <a href="../../../legal.html#license">MIT license</a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

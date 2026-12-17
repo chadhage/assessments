@@ -1,0 +1,167 @@
+import { defineAssessment, recordQuestion, rowsField, selectField, textField } from "../../../../../assets/isc/definition.js";
+
+export const definition = defineAssessment("isc.microsoft.directory-recovery.202612-a", [
+  {
+    id: "directory-scope-assessment",
+    title: "Directory scope and assessment history",
+    who: "Directory services, infrastructure, hybrid identity, security testing, and service owners.",
+    intro: "Use forest/domain/service aliases and sanitized findings. Questionnaire completion does not authorize scanning, offensive testing, restoration, or production changes.",
+    qs: [
+      recordQuestion({
+        id: "ad.directory-scope",
+        requirementIds: ["AD-01"],
+        text: "Which directories, identity sources, and hybrid dependencies are in scope?",
+        kind: "context",
+        help: "Include relevant AD DS forests/domains, Microsoft Entra ID, HR or other authoritative sources, and hybrid relationships at a non-sensitive level. Expand earlier identity-source context without reinterpreting it.",
+        evidenceHint: "Sanitized directory/service inventory, high-level dependency map, and criticality/ownership summary.",
+        legacyRefs: ["l.source"],
+        fields: [
+          rowsField("directories", "Directory and identity-source scope", [
+            textField("source", "Identity source/forest/domain alias"),
+            textField("purpose", "Purpose and populations/services supported"),
+            textField("boundary", "Organizational boundary and directory relationship"),
+            textField("criticality", "Business criticality and service impact"),
+            textField("serviceTeam", "Accountable directory/service team"),
+          ]),
+          rowsField("dependencies", "Hybrid and operational dependencies", [
+            textField("sourceTarget", "Source/target directory or service aliases"),
+            textField("relationship", "Sync, federation, provisioning, or trust relationship"),
+            textField("supportingServices", "Relevant DNS, PKI, HR, network, or recovery dependencies"),
+            textField("impact", "Dependency failure and business impact"),
+          ]),
+          textField("boundaries", "Which forests/domains, subsidiaries, tenants, or identity sources are excluded, and why?", { multiline: true }),
+          textField("unknowns", "Which directory relationships, dependencies, or critical services still need confirmation?", { multiline: true }),
+        ],
+      }),
+      recordQuestion({
+        id: "ad.assessment-history",
+        requirementIds: ["AD-02"],
+        text: "What directory assessments have been completed or planned?",
+        kind: "context",
+        help: "Include internal, independent, Microsoft support/on-demand, and other relevant reviews. Record actual scope and outputs rather than assuming a named assessment covered every directory.",
+        evidenceHint: "Assessment register with scope/date/provider and sanitized output/finding references.",
+        legacyRefs: [],
+        fields: [
+          rowsField("assessments", "Directory assessment history", [
+            textField("assessment", "Assessment alias/type"),
+            textField("scope", "Directories, services, and controls covered"),
+            textField("date", "Assessment date or planned window"),
+            textField("provider", "Internal/external provider role"),
+            textField("outputs", "Outputs and significant finding themes"),
+          ]),
+          textField("overlap", "How do planned reviews overlap with or reuse previous assessments?", { multiline: true }),
+          textField("scopeGaps", "What changed environments, excluded controls, or stale assessment results leave gaps?", { multiline: true }),
+        ],
+      }),
+      recordQuestion({
+        id: "ad.finding-remediation",
+        requirementIds: ["AD-02"],
+        text: "How are directory findings remediated, retested, and accepted?",
+        kind: "capability",
+        help: "Use finding aliases and broad impact summaries, not exploitable details or sensitive directory configuration.",
+        evidenceHint: "Sanitized remediation register, retest summaries, risk-treatment approvals, and closure-review references.",
+        legacyRefs: [],
+        fields: [
+          rowsField("findings", "Directory findings and remediation", [
+            textField("assessment", "Assessment/finding alias"),
+            textField("summary", "Significant finding and business impact"),
+            selectField("progress", "Remediation progress", ["Not started", "Planned", "In progress", "Implemented awaiting retest", "Retested", "Risk accepted", "Unknown"]),
+            textField("treatment", "Remediation approach and dependencies"),
+            textField("residual", "Outstanding or accepted residual risk"),
+          ]),
+          rowsField("retests", "Retesting and closure", [
+            textField("finding", "Finding alias"),
+            textField("method", "Authorized retest method/scope and date"),
+            textField("outcome", "Result and remaining risk"),
+            textField("decision", "Closure/acceptance decision and authority"),
+          ]),
+          textField("tracking", "How are findings prioritized, assigned to delivery teams, tracked, and validated before closure?", { multiline: true }),
+          textField("escalation", "How are overdue remediation and unresolved critical risks escalated?", { multiline: true }),
+        ],
+      }),
+    ],
+  },
+  {
+    id: "directory-recovery-testing",
+    title: "Backup, recovery, and authorized testing",
+    who: "Directory services, backup/recovery, infrastructure, security testing, and business continuity.",
+    qs: [
+      recordQuestion({
+        id: "ad.backup-coverage",
+        requirementIds: ["AD-03"],
+        text: "What directory backup and recovery capability is protected and documented?",
+        kind: "capability",
+        help: "Distinguish AD DS, Entra ID, and dependent-service recovery. Synchronization is not backup. Describe safeguards and runbooks without recording credentials or sensitive infrastructure details.",
+        evidenceHint: "Backup-coverage summary, access/isolation review, approved recovery objectives, and sanitized recovery-runbook references.",
+        legacyRefs: ["l.source"],
+        fields: [
+          rowsField("backups", "Directory backup coverage", [
+            textField("component", "Directory/component alias"),
+            textField("method", "Backup/recovery mechanism"),
+            textField("frequency", "Frequency and retention"),
+            textField("protection", "Storage isolation and protection"),
+            textField("gaps", "Coverage gaps or unsupported objects/services"),
+          ]),
+          textField("accessSeparation", "How are backup access, credentials, administrative roles, integrity, and deletion protection separated from production?", { multiline: true }),
+          rowsField("recoveryTargets", "Recovery objectives and dependencies", [
+            textField("service", "Directory/business service alias"),
+            textField("rto", "Recovery-time objective"),
+            textField("rpo", "Recovery-point objective"),
+            textField("dependencies", "Required services, trust, and recovery order"),
+            textField("readiness", "Current readiness or unresolved dependency"),
+          ]),
+          textField("runbook", "How are recovery authority, clean recovery resources, dependency order, and accountable recovery roles documented?", { multiline: true }),
+        ],
+      }),
+      recordQuestion({
+        id: "ad.restore-validation",
+        requirementIds: ["AD-03"],
+        text: "What restore exercises demonstrate directory recovery readiness?",
+        kind: "capability",
+        help: "Record existing authorized exercises only. Do not start a restore or collect restored directory data through this questionnaire.",
+        evidenceHint: "Sanitized restore-test scope/date/results, observed recovery objectives, and remediation/retest references.",
+        legacyRefs: [],
+        fields: [
+          rowsField("exercises", "Existing restore-test results", [
+            textField("scope", "Directory/component and exercise environment"),
+            textField("date", "Latest exercise date"),
+            textField("objective", "Recovery scenario/objective tested"),
+            textField("result", "Restore/integrity result"),
+            textField("timing", "Observed recovery time/data point versus objectives"),
+            textField("limits", "Untested dependencies or test limitations"),
+          ]),
+          rowsField("gaps", "Recovery gaps and corrective work", [
+            textField("gap", "Sanitized readiness gap"),
+            textField("impact", "Business/recovery impact"),
+            textField("correction", "Corrective approach and dependencies"),
+            textField("validation", "Retest/closure condition"),
+          ], { required: false }),
+          textField("reviewProcess", "How are restore-test cadence, authorization, accountable roles, gap review, and retesting governed?", { multiline: true }),
+        ],
+      }),
+      recordQuestion({
+        id: "ad.offensive-testing",
+        requirementIds: ["AD-04"],
+        text: "How are directory offensive tests authorized, scoped, and followed through?",
+        kind: "capability",
+        help: "Collect arrangements and prior sanitized outcomes, not testing instructions or exploitable findings. No penetration test or production activity is authorized here.",
+        evidenceHint: "Scope/authorization summaries, testing schedule, provider arrangements, and sanitized findings/retest workflow.",
+        legacyRefs: [],
+        fields: [
+          rowsField("arrangements", "Directory testing arrangements", [
+            textField("exercise", "Test/exercise type"),
+            textField("provider", "Testing provider/team"),
+            textField("scope", "Directory/hybrid coverage and exclusions"),
+            textField("cadence", "Cadence and latest/planned window"),
+          ]),
+          textField("authorization", "What written authorization, rules of engagement, service approvals, and stop/escalation boundaries are required?", { multiline: true }),
+          textField("coverage", "How are relevant on-premises, hybrid, privileged, and cloud-directory paths included or explicitly excluded?", { multiline: true }),
+          textField("findingsProcess", "How do test findings feed remediation, risk acceptance, retesting, and closure?", { multiline: true }),
+          textField("coordination", "How are planned exercises coordinated with assessments, recovery work, response teams, and change windows?", { multiline: true }),
+        ],
+      }),
+    ],
+  },
+]);
+
+export default definition;

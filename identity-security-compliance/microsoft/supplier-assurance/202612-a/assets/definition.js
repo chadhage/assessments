@@ -1,0 +1,162 @@
+import { defineAssessment, recordQuestion, rowsField, selectField, textField } from "../../../../../assets/isc/definition.js";
+
+export const definition = defineAssessment("isc.microsoft.supplier-assurance.202612-a", [
+  {
+    id: "supplier-scope",
+    title: "Supplier scope and assurance",
+    who: "Supplier risk, procurement, security, legal, and accountable service owners.",
+    intro: "Use supplier/service aliases and sanitized assurance summaries. Supplier control assurance is separate from guest-account access reviews.",
+    qs: [
+      recordQuestion({
+        id: "tprm.supplier-scope",
+        requirementIds: ["TPRM-01"],
+        text: "Which suppliers and services require assurance, and what is exposed?",
+        kind: "context",
+        help: "Reference the shared supplier register where possible. Include technology, outsourced operations, and relevant subcontractors; do not attach agreements or confidential supplier reports.",
+        evidenceHint: "Scoped supplier register, criticality model, and sanitized data/access dependency summaries.",
+        legacyRefs: [],
+        fields: [
+          rowsField("services", "Supplier services and criticality", [
+            textField("supplier", "Supplier/shared-profile alias"),
+            textField("service", "Service and business dependency"),
+            textField("criticality", "Business criticality and rationale"),
+            textField("serviceTeam", "Accountable service-owner role/team"),
+          ]),
+          rowsField("exposure", "Supplier data, access, and subcontractor exposure", [
+            textField("service", "Supplier/service alias"),
+            textField("data", "Data categories and handling purpose"),
+            textField("access", "Access paths, privileges, and integrations"),
+            textField("boundary", "Platform, region, or tenant boundary"),
+            textField("subcontractors", "Relevant subcontractor dependencies or unknowns"),
+          ]),
+          textField("scopeMethod", "How are suppliers selected, tiered, and added to assurance scope?", { multiline: true }),
+          textField("unconfirmed", "Which services, access paths, or dependencies remain unconfirmed?", { multiline: true }),
+        ],
+      }),
+      recordQuestion({
+        id: "tprm.assurance-review",
+        requirementIds: ["TPRM-02"],
+        text: "How is supplier assurance evidence reviewed for scope and sufficiency?",
+        kind: "capability",
+        help: "SOC 2, SIG, certifications, questionnaires, independent testing, and equivalent evidence may be relevant. Their presence is not itself a satisfactory risk review.",
+        evidenceHint: "Evidence-register metadata, reviewer checklist, scope/period review, and sanitized exception summaries.",
+        legacyRefs: [],
+        fields: [
+          rowsField("reviews", "Supplier evidence reviews", [
+            textField("supplier", "Supplier/service alias"),
+            textField("evidenceType", "SOC 2, SIG, or equivalent evidence type"),
+            textField("period", "Report period and review date"),
+            textField("scope", "Service/control scope and exclusions"),
+            textField("reviewer", "Reviewing role/team"),
+            textField("exceptions", "Qualifications, exceptions, and missing evidence"),
+          ]),
+          textField("reviewMethod", "How are evidence currency, service fit, exceptions, and customer responsibilities evaluated?", { multiline: true }),
+          textField("insufficientEvidence", "What happens when evidence is unavailable, expired, or insufficient?", { multiline: true }),
+          textField("reviewCoverage", "Which scoped suppliers have not had an adequate evidence review?", { multiline: true }),
+        ],
+      }),
+      recordQuestion({
+        id: "tprm.findings",
+        requirementIds: ["TPRM-02"],
+        text: "How are supplier findings remediated, accepted, and closed?",
+        kind: "capability",
+        help: "Use finding aliases and process summaries. Record risk acceptance as a deliberate, authorized decision rather than treating an open exception as remediated.",
+        evidenceHint: "Sanitized findings tracker, acceptance decisions, remediation checkpoints, and closure-review references.",
+        legacyRefs: [],
+        fields: [
+          rowsField("findings", "Supplier findings and remediation tracking", [
+            textField("supplier", "Supplier/service alias"),
+            textField("finding", "Finding alias and sanitized summary"),
+            textField("risk", "Severity and service/business impact"),
+            textField("remediation", "Remediation commitment and tracking reference"),
+            textField("progress", "Current progress and target review window"),
+          ]),
+          rowsField("acceptances", "Risk acceptance and exceptions", [
+            textField("finding", "Supplier/finding alias"),
+            textField("decision", "Treatment decision and rationale"),
+            textField("authority", "Risk-accepting role/authority"),
+            textField("expiry", "Conditions, expiry, and review trigger"),
+          ], { required: false }),
+          textField("followThrough", "How are remediation progress, overdue commitments, escalation, and closure validation handled?", { multiline: true }),
+        ],
+      }),
+    ],
+  },
+  {
+    id: "supplier-operations",
+    title: "Reassessment, monitoring, and operating model",
+    who: "Supplier-risk operations, procurement, security operations, service owners, and incident-response coordination.",
+    qs: [
+      recordQuestion({
+        id: "tprm.reassessment",
+        requirementIds: ["TPRM-03"],
+        text: "How are supplier reassessments scheduled and overdue reviews escalated?",
+        kind: "capability",
+        help: "Include risk-based cadence and event-driven review. Renewals alone may miss significant service, access, data, subcontractor, or security changes.",
+        evidenceHint: "Risk-tier review policy, reassessment calendar, trigger rules, and overdue-review summaries.",
+        legacyRefs: [],
+        fields: [
+          rowsField("schedule", "Risk-based reassessment schedule", [
+            textField("supplierOrTier", "Supplier/service alias or risk tier"),
+            textField("frequency", "Required review frequency"),
+            textField("lastReview", "Last adequate review date"),
+            textField("nextReview", "Next due date"),
+            selectField("reviewState", "Review state", ["Current", "Due", "Overdue", "Not yet scheduled", "Unknown"]),
+            textField("reviewTeam", "Responsible reassessment role/team"),
+          ]),
+          textField("triggers", "Which renewal, service/data/access, subcontractor, or incident changes trigger reassessment?", { multiline: true }),
+          textField("overdueProcess", "How are overdue reviews detected, escalated, and resolved?", { multiline: true }),
+          textField("scopeRefresh", "How are changed criticality and assurance scope reflected in the next review?", { multiline: true }),
+        ],
+      }),
+      recordQuestion({
+        id: "tprm.monitoring",
+        requirementIds: ["TPRM-04"],
+        text: "How are supplier-risk signals and breach notifications acted on?",
+        kind: "capability",
+        help: "Signals may be manual or automated. Explain actual supplier coverage and response coordination; a rating feed or supplier subscription does not establish continuous coverage.",
+        evidenceHint: "Monitoring coverage register, notification/triage procedure, containment hand-offs, and sanitized closure checks.",
+        legacyRefs: [],
+        fields: [
+          rowsField("signals", "Supplier monitoring sources and coverage", [
+            textField("source", "Signal/notification source"),
+            textField("coverage", "Covered suppliers, services, and risks"),
+            textField("freshness", "Collection cadence and signal freshness"),
+            textField("limits", "Unmonitored suppliers or signal limitations"),
+          ]),
+          textField("triage", "How are signals validated, prioritized, and routed to accountable teams?", { multiline: true }),
+          textField("breachNotification", "What supplier breach-notification expectations, receipt channels, and escalation paths apply?", { multiline: true }),
+          textField("containment", "How do supplier, service, identity, and response teams coordinate access containment?", { multiline: true }),
+          textField("remediationClosure", "How are remediation, residual risk, supplier follow-up, and closure confirmed?", { multiline: true }),
+        ],
+      }),
+      recordQuestion({
+        id: "tprm.operating-model",
+        requirementIds: ["TPRM-05"],
+        text: "What team, tooling, and capacity model supports supplier assurance?",
+        kind: "context",
+        help: "Describe internal/external responsibilities and current constraints before considering additional tooling or services. Funding ranges or decision constraints are enough; do not provide confidential rates.",
+        evidenceHint: "Operating-model summary, tooling/integration map, capacity assumptions, and approved funding constraints.",
+        legacyRefs: [],
+        fields: [
+          rowsField("responsibilities", "Internal and external responsibilities", [
+            textField("activity", "Assurance activity"),
+            textField("internalTeam", "Internal accountable/delivery roles"),
+            textField("externalTeam", "External provider role, if any"),
+            textField("handoff", "Decision boundary and hand-off"),
+          ]),
+          rowsField("tooling", "Assurance tooling and selection", [
+            textField("tool", "Existing or considered tool/service"),
+            textField("purpose", "Purpose and selection criteria"),
+            textField("integrations", "Procurement, inventory, ticketing, or security integrations"),
+            textField("constraints", "Coverage or operational constraints"),
+          ]),
+          textField("capacity", "What supplier volume, effort, skills, and capacity gaps affect delivery?", { multiline: true }),
+          textField("funding", "What non-sensitive funding envelope, approval constraints, or undecided funding needs affect the operating model?", { multiline: true }),
+        ],
+      }),
+    ],
+  },
+]);
+
+export default definition;

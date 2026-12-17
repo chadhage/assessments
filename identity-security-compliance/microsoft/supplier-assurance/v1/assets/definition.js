@@ -1,6 +1,6 @@
 import { defineAssessment, recordQuestion, rowsField, selectField, textField } from "../../../../../assets/isc/definition.js";
 
-export const definition = defineAssessment("isc.microsoft.supplier-assurance.202612-a", [
+export const definition = defineAssessment("isc.microsoft.supplier-assurance.v1", [
   {
     id: "supplier-scope",
     title: "Supplier scope and assurance",

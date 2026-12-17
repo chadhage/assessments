@@ -1,9 +1,10 @@
 import { activeAssessments, LEGACY_INSTRUMENT_ID, findAssessment, assessmentUrl, definitionUrl, suiteUrl } from "./registry.js";
 import { capabilityStates, contextStates, evidenceStates, validateDefinition } from "./definition.js";
+import { createAssessmentNavigation } from "./navigation.js";
 import {
   PROFILE_KEY, CONTEXT_KEY, LEGACY_KEY, CONTEXT_FIELDS, now, loadProfile, saveProfile,
   profileIssues, loadContext, saveContext, loadState, saveState, emptyState, stateKey,
-  migrateLegacy, visibleQuestions, answerIssues, needsFollowUp, progress,
+  migrateLegacy, renamedRevisionSource, migrateRenamedRevision, visibleQuestions, answerIssues, needsFollowUp, progress,
   updateAnswer, makeExport, mergeImport, csvExport, maturityLevel,
 } from "./common.js";
 
@@ -19,6 +20,7 @@ let context;
 let definition;
 let identityDefinition;
 let state;
+let navigation;
 let storage;
 let activeSave = null;
 let unsavedChanges = false;
@@ -122,6 +124,14 @@ function withResponseLock(item, action) {
   return navigator.locks.request(stateKey(item), action);
 }
 
+async function migrateVersionResponses(target) {
+  if (!renamedRevisionSource(storage, target)) return;
+  const result = await withResponseLock(target, () => migrateRenamedRevision(storage, target));
+  if (result) {
+    showNotice(`${target.title}: earlier ${result.revision} progress copied to ${target.revision}. The original browser record was retained.`);
+  }
+}
+
 async function saveResponses(reset = false) {
   const localState = state;
   pendingSaves++;
@@ -173,6 +183,11 @@ function go(hash) {
   activeSave?.();
   if (location.hash.slice(1) === hash) renderRoute();
   else location.hash = hash;
+}
+
+function goBack() {
+  activeSave?.();
+  navigation.back();
 }
 
 function continueFromHub() {
@@ -281,6 +296,7 @@ function contextEditor() {
 async function renderHub() {
   try {
     const definitions = await Promise.all(activeAssessments.map(getDefinition));
+    await Promise.all(definitions.map(migrateVersionResponses));
     const cards = definitions.map((item) => {
       const saved = loadState(storage, item);
       const counts = progress(item, saved);
@@ -525,7 +541,7 @@ function renderQuestion(id) {
     el("label", { class: "field", for: note.id }, el("span", { text: "Note (optional)" }), note)));
   const nextId = () => visibleQuestions(definition, state)[index + 1]?.question.id ?? "review";
   form.append(errors, el("div", { class: "question-actions" },
-    button("Back", () => go(items[index - 1]?.question.id ?? ""), "text-button"),
+    button("Back", goBack, "text-button"),
     button(previous.flag ? "Remove follow-up flag" : "Flag for follow-up", () => {
       capture();
       const flagged = !state.answers[question.id]?.flag;
@@ -601,6 +617,7 @@ function renderReview() {
   setView(heading("Review and share", definition.title), summary,
     el("p", { class: "muted", text: "A recorded response is not proof of an implemented control. Review unknowns, evidence confidence, scope decisions, and next actions separately." }),
     el("div", { class: "actions" },
+      button("Back", goBack, "text-button"),
       button("Download full progress", () => exportProgress("full"), "button primary"),
       button("Share an update", shareDialog),
       button("Export CSV", () => download(`${entry.subtopic}_${entry.revision}.csv`, csvExport(definition, state), "text/csv;charset=utf-8")),
@@ -676,6 +693,7 @@ function importFile() {
         const target = await getDefinition(item);
         const incomingProfile = pack.profile ?? pack.exportedBy;
         const merged = await withResponseLock(target, () => {
+          migrateRenamedRevision(storage, target);
           const existing = entry ? state : loadState(storage, target);
           const result = mergeImport(target, existing, pack, profile);
           if (!profile && profileIssues(incomingProfile).length === 0) profile = saveProfile(storage, incomingProfile);
@@ -701,6 +719,7 @@ function importFile() {
 
 function renderRoute() {
   try {
+    navigation.visit();
     activeSave = null;
     updateProgress();
     const hash = decodeURIComponent(location.hash.slice(1));
@@ -738,6 +757,7 @@ async function start() {
   }
   storage = window.localStorage;
   identityDefinition = await getDefinition(findAssessment(LEGACY_INSTRUMENT_ID));
+  await migrateVersionResponses(identityDefinition);
   const migration = storage.getItem(LEGACY_KEY) !== null && storage.getItem(stateKey(identityDefinition)) === null
     ? await withResponseLock(identityDefinition, () => migrateLegacy(storage, identityDefinition)) : null;
   profile = loadProfile(storage);
@@ -756,7 +776,9 @@ async function start() {
     return;
   }
   definition = await getDefinition(entry);
+  await migrateVersionResponses(definition);
   state = loadState(storage, definition);
+  navigation = createAssessmentNavigation(window, definition.id, renderRoute);
   document.getElementById("isc-save-state").textContent = "Responses save in this browser";
   document.title = `${definition.title} | Unofficial assessments`;
   document.getElementById("isc-sections").addEventListener("click", renderSections);

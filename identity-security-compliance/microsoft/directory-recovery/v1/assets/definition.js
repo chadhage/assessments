@@ -1,6 +1,6 @@
 import { defineAssessment, recordQuestion, rowsField, selectField, textField } from "../../../../../assets/isc/definition.js";
 
-export const definition = defineAssessment("isc.microsoft.directory-recovery.202612-a", [
+export const definition = defineAssessment("isc.microsoft.directory-recovery.v1", [
   {
     id: "directory-scope-assessment",
     title: "Directory scope and assessment history",

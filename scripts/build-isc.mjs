@@ -78,11 +78,18 @@ await page(hub, {
   description: "Choose a Microsoft assessment, record shared details once, and keep each review's responses separate.",
 });
 for (const entry of assessments) {
-  if (!/^\d{4}(0[1-9]|1[0-2])-[a-z]+$/u.test(entry.revision)) throw new Error(`Invalid year/month revision: ${entry.revision}`);
+  if (!/^v[1-9]\d*$/u.test(entry.revision)) throw new Error(`Invalid numbered version: ${entry.revision}`);
   const location = `${TOPIC}/${VENDOR}/${entry.subtopic}/${entry.revision}`;
   const definition = validateDefinition((await import(new URL(`../${location}/assets/definition.js`, import.meta.url))).default);
   if (definition.id !== entry.id) throw new Error(`Definition revision mismatch: ${location}`);
   await page(`${location}/index.html`, { title: definition.title, description: definition.description, instrumentId: definition.id });
+  for (const alias of entry.revisionAliases) {
+    if (!/^\d{4}(0[1-9]|1[0-2])-[a-z]+$/u.test(alias)) throw new Error(`Invalid legacy revision alias: ${alias}`);
+    await page(`${TOPIC}/${VENDOR}/${entry.subtopic}/${alias}/index.html`, {
+      title: definition.title, description: `This assessment now uses version ${entry.revision}.`,
+      redirect: `${location}/index.html`, identity: `${location}/index.html`,
+    });
+  }
 }
 const original = assessments.find((entry) => entry.id === LEGACY_INSTRUMENT_ID);
 await page(`${TOPIC}/${VENDOR}/20261216-a/index.html`, {

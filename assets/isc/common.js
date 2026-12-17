@@ -228,6 +228,27 @@ export function saveState(storage, definition, state, expected = state) {
   return next;
 }
 
+export function renamedRevisionSource(storage, definition) {
+  if (storage.getItem(stateKey(definition)) !== null) return null;
+  const sources = (definition.revisionAliases ?? []).map((revision) => ({
+    ...definition, revision, id: `${definition.familyId}.${revision}`,
+  })).filter((source) => storage.getItem(stateKey(source)) !== null);
+  if (sources.length > 1) {
+    throw new TypeError("Multiple earlier version records were found. Keep a browser backup and review them before migrating.");
+  }
+  return sources[0] ?? null;
+}
+
+export function migrateRenamedRevision(storage, definition) {
+  const source = renamedRevisionSource(storage, definition);
+  if (!source) return null;
+  const previous = loadState(storage, source);
+  saveState(storage, definition, {
+    ...previous, instrumentId: definition.id, revision: definition.revision, storageVersion: 0,
+  });
+  return { revision: source.revision, migrated: Object.keys(previous.answers).length };
+}
+
 export function migrateLegacy(storage, definition) {
   if (definition.id !== LEGACY_INSTRUMENT_ID || storage.getItem(stateKey(definition)) !== null) return null;
   const raw = storage.getItem(LEGACY_KEY);
@@ -356,8 +377,9 @@ export function mergeImport(definition, state, pack, profile) {
   if (!isObject(pack) || !isObject(pack.answers)) throw new TypeError("This file has no assessment answers.");
   if (pack.schema === 1) {
     if (!definition.legacy) throw new TypeError("Earlier identity exports can only be imported into Identity & access.");
-  } else if (pack.schema !== 2 || pack.instrumentId !== definition.id || pack.familyId !== definition.familyId
-    || pack.revision !== definition.revision) {
+  } else if (pack.schema !== 2 || pack.familyId !== definition.familyId
+    || pack.instrumentId !== `${definition.familyId}.${pack.revision}`
+    || (pack.revision !== definition.revision && !definition.revisionAliases?.includes(pack.revision))) {
     throw new TypeError("This file belongs to a different assessment or revision.");
   }
   const sourceProfile = pack.profile ?? pack.exportedBy;

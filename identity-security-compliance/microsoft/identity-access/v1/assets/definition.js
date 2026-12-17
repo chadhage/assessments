@@ -1,6 +1,6 @@
 import { defineAssessment } from "../../../../../assets/isc/definition.js";
 
-export default defineAssessment("isc.microsoft.identity-access.202612-a", [
+export default defineAssessment("isc.microsoft.identity-access.v1", [
   {
     "id": "profile",
     "title": "About you and your environment",

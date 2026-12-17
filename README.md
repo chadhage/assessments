@@ -51,9 +51,13 @@ browser/site and reused by every assessment in the collection. They can be edite
 from the shared header. Optional environment notes are also shared.
 
 Each assessment has its own answers, progress, notes, flags, evidence references,
-and exports. Sections provides direct navigation within a review. Response
-completion, capability state, and evidence confidence are reported separately.
-Nothing scans an environment or sends responses automatically.
+and exports. Sections provides direct navigation within a review. **Back** returns
+to the screen you actually visited previously, including the overview or review
+page, rather than the previous numbered question. On a direct question or review
+link with no earlier in-app step, Back returns to the assessment overview.
+**Continue** and **Skip** still move forward through the questions in order.
+Response completion, capability state, and evidence confidence are reported
+separately. Nothing scans an environment or sends responses automatically.
 
 The five maturity checklists include a mutually exclusive **None of these controls
 are implemented** choice. It records a complete response without adding an
@@ -71,21 +75,30 @@ identity-security-compliance\
   microsoft\
     index.html
     <literal-subtopic>\
-      <yyyymm>-<revision>\
+      v1\
         index.html
         assets\
           definition.js
 ```
 
-For example, `ai-discovery-governance\202612-a` is an initial December 2026
-assessment. Use `202612-b` for a revision authored in the same month, followed by
-further alphabetic revisions as needed. Revision sequences are per subtopic.
-Use a new year/month when appropriate; do not include the day.
+For example, `ai-discovery-governance\v1` is the first version of that assessment.
+Use `v2` for its next revision, then `v3`, and so on. Version numbers are positive
+integers, advance per subtopic, and do not reset when the month or year changes.
+Instrument IDs and exported revision metadata use the same numbered version.
+
+Earlier date-based URLs remain compatibility redirects to their numbered version,
+including question/review fragments. Only the numbered routes appear on the
+gateway. Explicit `revisionAliases` in the registry identify these renames; they
+are not permission to import responses across different assessment versions.
 
 The earlier `microsoft\20261216-a\index.html` URL remains a compatibility entry:
 it opens the collection, or preserves a question/review fragment by forwarding it
 to the migrated identity assessment. Existing browser responses under the earlier
 generic identity key are copied without deleting the original record.
+Saved schema-2 responses under a renamed date-based version are also copied to
+the numbered version without removing the source. Existing numbered-version
+responses, including an intentional reset, are never replaced by that copy.
+Reload older assessment tabs before continuing so they use the new routes.
 
 ### Content and shared application
 
@@ -131,9 +144,10 @@ Resets and imports use the same protection.
 Full and changed-response JSON downloads identify the instrument and revision.
 Imports compare timestamp instants, including time-zone offsets, retain newer or
 equally recent local answers, and report skipped legacy questions. Earlier
-schema-1 files are supported in the identity assessment only; schema-2 files must
-match the assessment and revision. Cross-revision import needs an explicit,
-reviewed migration rather than an assumed conversion.
+schema-1 files are supported in the identity assessment only. Schema-2 files must
+match the assessment and numbered version, or an explicitly registered alias for
+that same version. Exports always use the numbered version. Cross-version import
+needs an explicit, reviewed migration rather than an assumed conversion.
 
 Importing a file from another organization is rejected until the shared details
 are reviewed. CSV expands structured inventories into readable field/record rows.
@@ -147,7 +161,7 @@ document repository.
 
 ## Adding an assessment
 
-1. Add the assessment files under `topic\vendor\subtopic\yyyymm-revision`.
+1. Add the assessment files under `topic\vendor\subtopic\vN`, starting at `v1`.
 2. Add an entry to [assessments.json](./assessments.json).
 3. Run `npm test` and check the link in the local preview.
 
@@ -160,7 +174,7 @@ Entry structure (the path below is illustrative; create the destination first):
   "topic": "Identity",
   "platform": "Microsoft",
   "format": "Guide",
-  "href": "identity-security-compliance/microsoft/privileged-access/202612-a/index.html",
+  "href": "identity-security-compliance/microsoft/privileged-access/v1/index.html",
   "tags": ["roles", "permissions"]
 }
 ```

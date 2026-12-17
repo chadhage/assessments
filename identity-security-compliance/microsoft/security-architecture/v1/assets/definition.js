@@ -1,6 +1,6 @@
 import { defineAssessment, recordQuestion, rowsField, selectField, textField } from "../../../../../assets/isc/definition.js";
 
-export const definition = defineAssessment("isc.microsoft.security-architecture.202612-a", [
+export const definition = defineAssessment("isc.microsoft.security-architecture.v1", [
   {
     id: "security-investments",
     title: "Existing security investments and integrations",

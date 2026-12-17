@@ -1,6 +1,6 @@
 import { defineAssessment, recordQuestion, rowsField, selectField, textField } from "../../../../../assets/isc/definition.js";
 
-export const definition = defineAssessment("isc.microsoft.insider-risk.202612-a", [
+export const definition = defineAssessment("isc.microsoft.insider-risk.v1", [
   {
     id: "insider-risk-programme",
     title: "Programme scope, safeguards, and operations",

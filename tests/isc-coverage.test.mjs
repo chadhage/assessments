@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { readFile, stat } from "node:fs/promises";
 import test from "node:test";
-import { assessments, activeAssessments, definitionUrl, assessmentUrl } from "../assets/isc/registry.js";
+import { assessments, activeAssessments, findAssessment, definitionUrl, assessmentUrl } from "../assets/isc/registry.js";
 import { validateDefinition } from "../assets/isc/definition.js";
 import { answerIssues, emptyState, makeExport, mergeImport } from "../assets/isc/common.js";
 import { topics } from "../coverage/isc-requirements.js";
@@ -71,17 +71,22 @@ test("every structured question accepts a complete record and survives response 
       assert.deepEqual(answerIssues(question, answer), [], question.id);
       state.answers[question.id] = answer;
     }
-    const pack = JSON.parse(JSON.stringify(makeExport(definition, state, profile, {})));
-    const result = mergeImport(definition, emptyState(definition), pack, profile);
-    assert.deepEqual(result.state.answers, state.answers, definition.id);
+    for (const revision of [definition.revision, ...definition.revisionAliases]) {
+      const pack = JSON.parse(JSON.stringify({
+        ...makeExport(definition, state, profile, {}),
+        instrumentId: `${definition.familyId}.${revision}`, revision,
+      }));
+      const result = mergeImport(definition, emptyState(definition), pack, profile);
+      assert.deepEqual(result.state.answers, state.answers, pack.instrumentId);
+    }
   }
 });
 
-test("current revisions are unique by subtopic and use valid year/month revision routes", async () => {
+test("current revisions are unique by subtopic and use numbered version routes", async () => {
   assert.equal(new Set(activeAssessments.map((entry) => entry.familyId)).size, activeAssessments.length);
   assert.equal(new Set(assessments.map((entry) => entry.id)).size, assessments.length);
   for (const entry of assessments) {
-    assert.match(entry.revision, /^\d{4}(0[1-9]|1[0-2])-[a-z]+$/u);
+    assert.match(entry.revision, /^v[1-9]\d*$/u);
     const definition = byId.get(entry.id);
     assert.equal(definition.id, entry.id);
     assert.equal(definition.title, entry.title);
@@ -91,6 +96,23 @@ test("current revisions are unique by subtopic and use valid year/month revision
     for (const match of html.matchAll(/<(?:script|link)\b[^>]*(?:src|href)="([^"]+)"/gu)) {
       if (match[1].startsWith("data:")) continue;
       assert.ok((await stat(new URL(match[1], assessmentUrl(entry, root)))).isFile(), `Missing page asset ${match[1]}`);
+    }
+  }
+});
+
+test("old version routes and instrument identifiers resolve to one canonical numbered assessment", async () => {
+  const identifiers = new Set(assessments.map((entry) => entry.id));
+  for (const entry of assessments) {
+    for (const revision of entry.revisionAliases) {
+      const oldId = `${entry.familyId}.${revision}`;
+      assert.ok(!identifiers.has(oldId), `Ambiguous revision alias: ${oldId}`);
+      identifiers.add(oldId);
+      assert.equal(findAssessment(oldId).id, entry.id);
+      const previous = assessmentUrl({ ...entry, revision }, root);
+      const html = await readFile(previous, "utf8");
+      assert.match(html, /data-page="redirect"/u);
+      assert.equal(new URL(html.match(/data-redirect="([^"]+)"/u)[1], previous).href, assessmentUrl(entry, root).href);
+      assert.equal(new URL(html.match(/data-identity="([^"]+)"/u)[1], previous).href, assessmentUrl(entry, root).href);
     }
   }
 });
@@ -121,6 +143,7 @@ test("the launcher and every assessment entry disclose unofficial status and ret
     new URL("identity-security-compliance/microsoft/index.html", root),
     new URL("identity-security-compliance/microsoft/20261216-a/index.html", root),
     ...assessments.map((entry) => assessmentUrl(entry, root)),
+    ...assessments.flatMap((entry) => entry.revisionAliases.map((revision) => assessmentUrl({ ...entry, revision }, root))),
   ];
   const project = new URL("https://example.com/assessments/");
   for (const page of pages) {

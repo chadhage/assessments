@@ -1,6 +1,6 @@
 import { defineAssessment, recordQuestion, rowsField, selectField, textField } from "../../../../../assets/isc/definition.js";
 
-export const definition = defineAssessment("isc.microsoft.incident-response.202612-a", [
+export const definition = defineAssessment("isc.microsoft.incident-response.v1", [
   {
     id: "response-coverage",
     title: "Providers, retainers, and activation coverage",

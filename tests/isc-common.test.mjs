@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
-import identity from "../identity-security-compliance/microsoft/identity-access/202612-a/assets/definition.js";
+import identity from "../identity-security-compliance/microsoft/identity-access/v1/assets/definition.js";
 import { defineAssessment, recordQuestion, rowsField, textField } from "../assets/isc/definition.js";
 import {
   PROFILE_KEY, LEGACY_KEY, saveProfile, loadProfile, loadContext, migrateLegacy,
-  loadState, saveState, stateKey, emptyState, answerIssues, progress, needsFollowUp,
+  loadState, saveState, stateKey, emptyState, renamedRevisionSource, migrateRenamedRevision, answerIssues, progress, needsFollowUp,
   visibleQuestions, normalizeAnswer, updateAnswer, mergeImport, makeExport, csvExport, maturityLevel,
 } from "../assets/isc/common.js";
 
@@ -24,7 +24,7 @@ const question = recordQuestion({
     textField("blindSpots", "Known gaps", { required: false }),
   ],
 });
-const structured = defineAssessment("isc.microsoft.ai-discovery-governance.202612-a", [
+const structured = defineAssessment("isc.microsoft.ai-discovery-governance.v1", [
   { id: "test", title: "Test scope", qs: [question] },
 ]);
 
@@ -121,6 +121,48 @@ test("legacy migration preserves answers and attribution, shares valid details, 
   assert.equal(migrateLegacy(storage, identity), null);
   assert.equal(loadState(storage, identity).answers["a.emp"].v, "75–99%");
   assert.equal(migrateLegacy(storage, structured), null);
+});
+
+test("renamed revisions preserve saved progress and keep the original browser records", () => {
+  for (const [definition, answers] of [
+    [identity, { "a.emp": { v: "100%", at: timestamp, by: profile.name, note: "Keep attribution", flag: true } }],
+    [structured, { [question.id]: completeAnswer() }],
+  ]) {
+    const storage = new MemoryStorage();
+    const previous = { ...definition, revision: "202612-a", id: `${definition.familyId}.202612-a` };
+    const oldState = emptyState(previous);
+    oldState.answers = answers;
+    oldState.lastShareAt = timestamp;
+    oldState.shares = [{ at: timestamp, mode: "update", count: 1 }];
+    saveState(storage, previous, oldState);
+    const original = storage.getItem(stateKey(previous));
+
+    assert.equal(renamedRevisionSource(storage, definition).id, previous.id);
+    assert.equal(migrateRenamedRevision(storage, definition).migrated, 1);
+    const migrated = loadState(storage, definition);
+    assert.equal(migrated.instrumentId, definition.id);
+    assert.equal(migrated.revision, definition.revision);
+    assert.equal(migrated.runId, oldState.runId);
+    assert.equal(migrated.createdAt, oldState.createdAt);
+    assert.equal(migrated.lastShareAt, timestamp);
+    assert.deepEqual(migrated.answers, answers);
+    assert.deepEqual(migrated.shares, oldState.shares);
+    assert.equal(storage.getItem(stateKey(previous)), original);
+
+    saveState(storage, definition, emptyState(definition), migrated);
+    assert.equal(migrateRenamedRevision(storage, definition), null);
+    assert.deepEqual(loadState(storage, definition).answers, {});
+    assert.equal(storage.getItem(stateKey(previous)), original);
+  }
+});
+
+test("invalid earlier progress is reported without replacing or deleting it", () => {
+  const storage = new MemoryStorage();
+  const previous = { ...identity, revision: "202612-a", id: `${identity.familyId}.202612-a` };
+  storage.setItem(stateKey(previous), "{invalid");
+  assert.throws(() => migrateRenamedRevision(storage, identity), /could not be read/);
+  assert.equal(storage.getItem(stateKey(identity)), null);
+  assert.equal(storage.getItem(stateKey(previous)), "{invalid");
 });
 
 test("a flag alone is unresolved, not a completed answer, and conditional identity questions keep working", () => {
@@ -257,10 +299,31 @@ test("changed-response exports use timestamp instants rather than text ordering"
 test("cross-assessment, cross-revision, and cross-organization imports are rejected", () => {
   const pack = makeExport(structured, { ...emptyState(structured), answers: { [question.id]: completeAnswer() } }, profile, {});
   assert.throws(() => mergeImport(identity, emptyState(identity), pack, profile), /different assessment/);
-  assert.throws(() => mergeImport(structured, emptyState(structured), { ...pack, revision: "202612-b" }, profile), /different assessment/);
+  assert.throws(() => mergeImport(structured, emptyState(structured), {
+    ...pack, instrumentId: `${structured.familyId}.v2`, revision: "v2",
+  }, profile), /different assessment/);
   assert.throws(() => mergeImport(structured, emptyState(structured), pack, { ...profile, org: "Another organization" }), /different organization/);
   assert.throws(() => mergeImport(structured, emptyState(structured), { ...pack, profile: { org: 123 } }, profile), /Respondent org must be text/);
   assert.throws(() => mergeImport(structured, emptyState(structured), { schema: 1, answers: {} }, profile), /Earlier identity exports/);
+});
+
+test("registered date-based exports import as the same numbered version without relaxing revision isolation", () => {
+  const source = { ...emptyState(structured), answers: { [question.id]: completeAnswer() } };
+  const pack = {
+    ...makeExport(structured, source, profile, {}),
+    instrumentId: `${structured.familyId}.202612-a`, revision: "202612-a",
+  };
+  const imported = mergeImport(structured, emptyState(structured), pack, profile);
+  assert.deepEqual(imported.state.answers, source.answers);
+  const exported = makeExport(structured, imported.state, profile, {});
+  assert.equal(exported.instrumentId, "isc.microsoft.ai-discovery-governance.v1");
+  assert.equal(exported.revision, "v1");
+  for (const incompatible of [
+    { ...pack, revision: "v1" },
+    { ...pack, instrumentId: `${structured.familyId}.202612-b`, revision: "202612-b" },
+  ]) {
+    assert.throws(() => mergeImport(structured, emptyState(structured), incompatible, profile), /different assessment/);
+  }
 });
 
 test("legacy JSON imports identify skipped questions without losing supported answers", async () => {

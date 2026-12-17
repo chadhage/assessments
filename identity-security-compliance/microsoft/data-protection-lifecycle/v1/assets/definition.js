@@ -1,6 +1,6 @@
 import { defineAssessment, recordQuestion, rowsField, selectField, textField } from "../../../../../assets/isc/definition.js";
 
-export const definition = defineAssessment("isc.microsoft.data-protection-lifecycle.202612-a", [
+export const definition = defineAssessment("isc.microsoft.data-protection-lifecycle.v1", [
   {
     id: "data-discovery",
     title: "Data discovery, classification, and DLP",

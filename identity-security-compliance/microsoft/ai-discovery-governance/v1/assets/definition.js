@@ -1,6 +1,6 @@
 import { defineAssessment, recordQuestion, rowsField, selectField, textField } from "../../../../../assets/isc/definition.js";
 
-export const definition = defineAssessment("isc.microsoft.ai-discovery-governance.202612-a", [
+export const definition = defineAssessment("isc.microsoft.ai-discovery-governance.v1", [
   {
     id: "ai-discovery",
     title: "AI discovery and visibility",
